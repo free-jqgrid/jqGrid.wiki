@@ -1,3 +1,3 @@
 Welcome to the github jqGrid wiki!
 
-For the latest wiki please visit http://www.trirand.com/jqgridwiki/
+For the latest wiki please visit [[http://www.trirand.com/jqgridwiki/]]
