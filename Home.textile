@@ -1,3 +1,8 @@
-Welcome to the github jqGrid wiki!
+Welcome to the *free jqGrid* wiki!
 
-For the latest wiki please visit [[http://www.trirand.com/jqgridwiki/]]
+It contains currently short description of new features introduced by free jqGrid 4.8.
+
+* custom filtering/searching operation
+* improvement of @formatter: "showlink"@
+* usage of @editable@ property of @colModel@ defined as function
+* ...
