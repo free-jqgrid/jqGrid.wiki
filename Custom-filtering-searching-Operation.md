@@ -98,7 +98,7 @@ customSortOperations: {
         text: "numeric IN",
         funcName: "myCustomIn"
     }
-}
+},
 myCustomIn: function (options) {
     // The method will be called in case of filtering on the custom operation "nIn"
     // All parameters of the callback are properties of the only options parameter.
