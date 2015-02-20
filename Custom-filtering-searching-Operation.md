@@ -141,8 +141,10 @@ customSortOperations: {
         operand: "nIN",
         text: "numeric IN",
         buildQueryValue: function (otions) {
-            // the optional callback can be called if showQuery:true option of the searching is enabled
-            return otions.cmName + " " + otions.operand + " (" + otions.searchValue.split(";").join("; ") + ") ";
+            // the optional callback can be called if showQuery:true option
+            // of the searching is enabled
+            return otions.cmName + " " + otions.operand + " (" + 
+                otions.searchValue.split(";").join("; ") + ") ";
         },
         funcName: "myCustomIn" // the callback function, which implements the compare operation
     }
