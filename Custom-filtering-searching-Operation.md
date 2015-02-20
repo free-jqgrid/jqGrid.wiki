@@ -133,3 +133,18 @@ The local variable `fieldData` will be initialized to the value `23.45` of the i
 
 [The demo](http://www.ok-soft-gmbh.com/jqGrid/OK/customFilterOperartion.htm) demonstrates the usage of custom operation in the searching toolbar.
 [Another demo](http://www.ok-soft-gmbh.com/jqGrid/OK/customSearchOperartion.htm) demonstrates the usage of custom operation in the searching dialog.
+
+The searching dialog allows to use `showQuery: true` opetion to display the "formula" of the filtering request. The callback `buildQueryValue` allows to control the displayed text. The resulting value of `customSortOperations` will be the following:
+````JavaScript
+customSortOperations: {
+    nIn: {
+        operand: "nIN",
+        text: "numeric IN",
+        buildQueryValue: function (otions) {
+            // the optional callback can be called if showQuery:true option of the searching is enabled
+            return otions.cmName + " " + otions.operand + " (" + otions.searchValue.split(";").join("; ") + ") ";
+        },
+        funcName: "myCustomIn" // the callback function, which implements the compare operation
+    }
+}
+````
