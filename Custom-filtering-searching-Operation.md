@@ -146,7 +146,8 @@ customSortOperations: {
             return otions.cmName + " " + otions.operand + " (" + 
                 otions.searchValue.split(";").join("; ") + ") ";
         },
-        funcName: "myCustomIn" // the callback function, which implements the compare operation
+        funcName: "myCustomIn" // the callback function, which implements
+                               // the compare operation
     }
 }
 ````
