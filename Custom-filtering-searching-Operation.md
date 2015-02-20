@@ -105,9 +105,11 @@ myCustomIn: function (options) {
     // It has the following properties:
     //     item        - the item of data (exacly like in mydata array)
     //     cmName      - the name of the field by which need be filtered
-    //     searchValue - the filtered value typed in the input field of the searching toolbar
+    //     searchValue - the filtered value typed in the input field of
+    //                   the searching toolbar
 
-    // the callback should return true if the item of data corresponds the searchValue
+    // the callback should return true if the item of data corresponds
+    // the searchValue
 }
 ````
 4) one should add `nIn` operation in the list of operations supported by the column `tax`:
