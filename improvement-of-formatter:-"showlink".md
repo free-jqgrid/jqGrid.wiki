@@ -1,10 +1,10 @@
 jqGrid contains predefined `formatter: "showlink"` which allow to construct `<a>` element based on the input value of the cell and some additional options specified in `formatoptions`. It's `baseLinkUrl`, `showAction`, `addParam`, `target`, `idName` options. Old versions of jqGrid (till 4.7) allows to construct the `<a>` element in the following form (see [here](https://github.com/tonytomov/jqGrid/blob/v4.7.0/js/jquery.fmatter.js#L157-L160)):
-````JavaScript
+```JavaScript
 "<a " + (op.target ? "target=" + op.target : "") +
     ' href="' + (op.baseLinkUrl + op.showAction + '?' +
         op.idName + '=' + opts.rowId + op.addParam) + '">' +
     cellval + "</a>"
-````
+```
 One can see some problems in the construct. I include just some examples of the existing problem:
 
 1. the value of `href` is *static*. One can't place rowid, for example, *inside* of URL to access RESTfull services.
@@ -34,40 +34,40 @@ All callbacks should return strings with exception `addParam` which can return o
 
 **EXAMPLES**:
 Let us the input data for the column are strings `"client1"`, `"client2"`, ... Ids of the rows are values like 10, 20, 30, ...
-````JavaScript
+```JavaScript
 { id: 10,  name: "client1",  amount: 0,      closed: false,  ship_via: "TN" },
 { id: 20,  name: "client2",  amount: 351.75, closed: true,   ship_via: "FE" },
 { id: 20,  name: "client2",  amount: 350,    closed: false,  ship_via: "DH" },
 ...
-````
+```
 
 Below are some settings of `formatoptions` and the resulting anchors which generates formatter: "showlink":
 
 1) One uses
-````JavaScript
+```JavaScript
 formatoptions: {baseLinkUrl: "/myApp/Clients"}
-````
+```
 without any additional options. It places anchors like
-````HTML
+```HTML
 <a href="/myApp/Clients?id=10">Client1</a>
 <a href="/myApp/Clients?id=20">Client2</a>
-````
+```
 2) One uses
-````JavaScript
+```JavaScript
 formatoptions: {
     baseLinkUrl: function: (options) {
         return "/myApp/Clients/" + encodeURIComponent(options.rowid);
     },
     idName: null
 }
-````
+```
 It generates anchors like
-````HTML
+```HTML
 <a href="/myApp/Clients/10">Client1</a>
 <a href="/myApp/Clients/20">Client2</a>
-````
+```
 3) One uses
-````JavaScript
+```JavaScript
 formatoptions: {
     baseLinkUrl: function: (options) {
         return "/myApp/Clients/" + encodeURIComponent(options.rowid);
@@ -84,9 +84,9 @@ formatoptions: {
         return '<span title="click to edit">Editing '+ options.cellValue + '</span>';
     }
 }
-````
+```
 It generates anchors like
-````HTML
+```html
 <a href="/myApp/Clients/10?amount=0&shipped=TN"><span title="click to edit">Editing Client1</span></a>
 <a href="/myApp/Clients/20?amount=351.75&shipped=FE"><span title="click to edit">Editing Client2</span></a>
-````
+```
