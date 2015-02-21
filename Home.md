@@ -1,0 +1,8 @@
+Welcome to the **free jqGrid** wiki!
+
+It contains currently short description of new features introduced by free jqGrid 4.8.
+
+* [custom filtering/searching operations](https://github.com/free-jqgrid/jqGrid/wiki/Custom-filtering-searching-Operation)
+* improvement of `formatter: "showlink"`
+* usage of `editable` property of `colModel` defined as function
+* ...
