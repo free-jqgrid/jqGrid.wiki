@@ -15,7 +15,7 @@ One can see some problems in the construct. I include just some examples of the 
 
 Because of the restrictions one have to use frequently custom formatters to generate the link instead of usage `formatter: "showlink"`.
 
-New version of `formatter: "showlink"` support of cause all old options `formatoptions` properties, but the properties can be *functions*. All the functions get have object parameter which contains information which can be helpful to construct the results. It's
+New version of `formatter: "showlink"` support of course all old options `formatoptions` properties, but the properties can be *functions*. All the functions get have object parameter which contains information which can be helpful to construct the results. It's
 * `cellValue` - the cell value 
 * `rowid` - the rowid
 * `rowData` - object which contains information *all* columns of the row. It's the same object which one have as parameter of custom formatter.
