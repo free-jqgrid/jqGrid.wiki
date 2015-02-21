@@ -90,3 +90,53 @@ It generates anchors like
 <a href="/myApp/Clients/10?amount=0&shipped=TN"><span title="click to edit">Editing Client1</span></a>
 <a href="/myApp/Clients/20?amount=351.75&shipped=FE"><span title="click to edit">Editing Client2</span></a>
 ```
+4) One can remove `$.param` call from the implementation od `addParam` callback from the previous example
+```JavaScript
+addParam: function (options) {
+    var rowData = options.rowData;
+    return {
+        amount: rowData.amount,
+        shipped: rowData.ship_via
+    };
+}
+```
+jqGrid will generate identical code as before. The advantage of the form is in the case when one use non-empty `idName`. The code
+```JavaScript
+formatoptions: {
+    baseLinkUrl: function: (options) {
+        return "/myApp/Clients";
+    },
+    addParam: function (options) {
+        var rowData = options.rowData;
+        return $.param({
+            amount: rowData.amount,
+            shipped: rowData.ship_via
+        });
+    }
+}
+```
+will generates the following anchors
+```HTML
+<a href="/myApp/Clients?id=10amount=0&shipped=TN">Client1</a>
+<a href="/myApp/Clients?id=20amount=351.75&shipped=FE">Client2</a>
+```
+where there is no `&` symbol between id value and the name of the next parameters `amount`. To fix the problem one have to use either returns object instead of string
+```JavaScript
+addParam: function (options) {
+    var rowData = options.rowData;
+    return {
+        amount: rowData.amount,
+        shipped: rowData.ship_via
+    };
+}
+```
+and jqGrid calls `$.param(...)` with the object itself and pretend results with ampersand (if `idName` is not `null`) or to use
+```JavaScript
+addParam: function (options) {
+    var rowData = options.rowData;
+    return "&" + $.param({
+        amount: rowData.amount,
+        shipped: rowData.ship_via
+    });
+}
+```
