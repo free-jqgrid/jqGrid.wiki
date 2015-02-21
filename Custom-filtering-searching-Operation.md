@@ -96,29 +96,28 @@ customSortOperations: {
     nIn: {
         operand: "nIN",
         text: "numeric IN",
-        funcName: "myCustomIn"
-    }
-},
-myCustomIn: function (options) {
-    // The method will be called in case of filtering on the custom operation "nIn"
-    // All parameters of the callback are properties of the only options parameter.
-    // It has the following properties:
-    //     item        - the item of data (exacly like in mydata array)
-    //     cmName      - the name of the field by which need be filtered
-    //     searchValue - the filtered value typed in the input field of
-    //                   the searching toolbar
+        filter: function (options) {
+            // The method will be called in case of filtering on the custom operation "nIn"
+            // All parameters of the callback are properties of the only options parameter.
+            // It has the following properties:
+            //     item        - the item of data (exacly like in mydata array)
+            //     cmName      - the name of the field by which need be filtered
+            //     searchValue - the filtered value typed in the input field of
+            //                   the searching toolbar
 
-    // the callback should return true if the item of data corresponds
-    // the searchValue
+            // the callback should return true if the item of data corresponds
+            // the searchValue
+        }
+    }
 }
 ````
 4) one should add `nIn` operation in the list of operations supported by the column `tax`:
 ````JavaScript
 { name: "tax", ..., searchoptions: { sopt: ["nIn", "eq", "ne", ...] } }
 ````
-For example if the user types `10;20;30` in the searching toolbar over the column `tax` then `myCustomIn` callback will be called by jqGrid with every item of the local data. The `item` property of `options` will be initialized to the value of the data (for example `{ name: "test2", tax: 23.45, ... }`), the `cmName` property will be initialized by the name of the column `"tax"` and the `searchValue` property will be initialized by the value `"10;20;30"`. The implementation of the `myCustomIn` could be the following for example
+For example if the user types `10;20;30` in the searching toolbar over the column `tax` then `filter` callback will be called by jqGrid with every item of the local data. The `item` property of `options` will be initialized to the value of the data (for example `{ name: "test2", tax: 23.45, ... }`), the `cmName` property will be initialized by the name of the column `"tax"` and the `searchValue` property will be initialized by the value `"10;20;30"`. The implementation of the `filter` could be the following for example
 ````JavaScript
-myCustomIn: function (options) {
+filter: function (options) {
     var fieldData = parseFloat(options.item[options.cmName]),
         data = $.map(
             options.searchValue.split(";"),
@@ -130,8 +129,6 @@ myCustomIn: function (options) {
 }
 ````
 The local variable `fieldData` will be initialized to the value `23.45` of the input item (`options.cmName="tax"`, `options.item={..., tax: 23.45, ...}`). The expression `options.searchValue.split(";")` convert the searching value `"10;20;30"` to array of string items: `["10", "20", "30"]` and by using [jQuery.map](http://api.jquery.com/jquery.map/) we convert every from the value to `number` JavaScript type. As the result the local variable `data` will be initialized to `[10, 20, 30]`. Finally we use [jQuery.inArray](http://api.jquery.com/jquery.inarray/) to verify whether the value `23.45` (the value of `tax` field of the `item`) is in the list of the values asked by the user `[10, 20, 30]`. The callback `myCustomIn` returns `false` in the case.
-
-**REMARK:** The place for `myCustomIn` callback can be changed. Probably it will be moved to property inside of `customSortFunctions` or `funcName` property of `customSortOperations` item will be changed to hold the function itself instead of the the name with the reference to the function.
 
 [The demo](http://www.ok-soft-gmbh.com/jqGrid/OK/customFilterOperartion.htm) demonstrates the usage of custom operation in the searching toolbar.
 [Another demo](http://www.ok-soft-gmbh.com/jqGrid/OK/customSearchOperartion.htm) demonstrates the usage of custom operation in the searching dialog.
@@ -148,8 +145,24 @@ customSortOperations: {
             return otions.cmName + " " + otions.operand + " (" + 
                 otions.searchValue.split(";").join("; ") + ") ";
         },
-        funcName: "myCustomIn" // the callback function, which implements
-                               // the compare operation
+        filter: function (options) {
+            // The method will be called in case of filtering on the custom operation "nIn"
+            // All parameters of the callback are properties of the only options parameter.
+            // It has the following properties:
+            //     item        - the item of data (exacly like in mydata array)
+            //     cmName      - the name of the field by which need be filtered
+            //     searchValue - the filtered value typed in the input field of
+            //                   the searching toolbar
+
+            var fieldData = parseFloat(options.item[options.cmName]),
+                data = $.map(
+                    options.searchValue.split(";"),
+                    function (val) {
+                        return parseFloat(val);
+                    }
+                );
+            return $.inArray(fieldData, data) >= 0;
+        }
     }
 }
 ````
