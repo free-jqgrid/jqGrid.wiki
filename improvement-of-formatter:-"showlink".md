@@ -29,3 +29,64 @@ Additional options of `formatoptions`:
 * `hrefDefaultValue` with default value "#". It will be inserted as the value of `href` if both `baseLinkUrl` and `showAction` are empty.
 * `rowId` function which can be used to build `id` value other as the rowid. The rowid must be unique, so one build 
 in some situations rowid based on some native ids of different tables of the database, by usage `"_"` for example between the ids. The function `rowId` can get the required part of from the rowid which one want to use as id parameter in the URL.
+
+All callbacks should return strings with exception `addParam` which can return object which properties build parameters of the URL.
+
+**EXAMPLES**:
+Let us the input data for the column are strings `"client1"`, `"client2"`, ... Ids of the rows are values like 10, 20, 30, ...
+````JavaScript
+{ id: 10,  name: "client1",  amount: 0,      closed: false,  ship_via: "TN" },
+{ id: 20,  name: "client2",  amount: 351.75, closed: true,   ship_via: "FE" },
+{ id: 20,  name: "client2",  amount: 350,    closed: false,  ship_via: "DH" },
+...
+````
+
+Below are some settings of `formatoptions` and the resulting anchors which generates formatter: "showlink":
+
+1) One uses
+````JavaScript
+formatoptions: {baseLinkUrl: "/myApp/Clients"}
+````
+without any additional options. It places anchors like
+````HTML
+<a href="/myApp/Clients?id=10">Client1</a>
+<a href="/myApp/Clients?id=20">Client2</a>
+````
+2) One uses
+````JavaScript
+formatoptions: {
+    baseLinkUrl: function: (options) {
+        return "/myApp/Clients/" + encodeURIComponent(options.rowid);
+    },
+    idName: null
+}
+````
+It generates anchors like
+````HTML
+<a href="/myApp/Clients/10">Client1</a>
+<a href="/myApp/Clients/20">Client2</a>
+````
+3) One uses
+````JavaScript
+formatoptions: {
+    baseLinkUrl: function: (options) {
+        return "/myApp/Clients/" + encodeURIComponent(options.rowid);
+    },
+    idName: null,
+    addParam: function (options) {
+        var rowData = options.rowData;
+        return $.param({
+            amount: rowData.amount,
+            shipped: rowData.ship_via
+        });
+    },
+    cellValue: function (options) {
+        return '<span title="click to edit">Editing '+ options.cellValue + '</span>';
+    }
+}
+````
+It generates anchors like
+````HTML
+<a href="/myApp/Clients/10?amount=0&shipped=TN"><span title="click to edit">Editing Client1</span></a>
+<a href="/myApp/Clients/20?amount=351.75&shipped=FE"><span title="click to edit">Editing Client2</span></a>
+````
