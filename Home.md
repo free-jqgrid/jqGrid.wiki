@@ -10,6 +10,7 @@ Overview of the main changes:
 * Many small improvements in the usage of jqGrid. For example including of `grid.locale-en.js` is now optional. Creating empty `<div id="pager"></div>` is optional. One can use `pager` option with `true` value. In the case jqGrid generate itself the `<div>` with unique id. One can create jqGrid with small number of options. Default values for many option will be set dynamically based on the options specified during creating. We tried still to hold maximal compatibility with the previous versions of jqGrid.
 * The options of many internal methods of jqGrid used by editing and searching can now be specified as jqGrid options. So one have one place where one can specify an editing option like `keys: true` option of inline editing and the option will be used in any kind of using of corresponding methods (`formatter: "actions"`, `inlineNav` or direct call of `editRow` or `addRow`).
 * new callbacks and jQuery events are supported now. 
+* CSS of jqGrid is changed to be easy to combine with `bootstrap.css` and other.
 
 Some other important changes:
 
