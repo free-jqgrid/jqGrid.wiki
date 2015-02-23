@@ -2,7 +2,7 @@ Welcome to the **free jqGrid** wiki!
 
 It contains currently short description of new features introduced by free jqGrid 4.8.
 
-Overview of the main changes:
+### Overview of the main changes:
 * Auto-adjustment of the width on columns based on the content of data in the column and the column headers.
 * Redesign of the structure of Navigator Bar of the pagers. Allow wrapping of icons in multiple lines and allow to place texts under the navigator icons.
 * Support of scalable Font Awesome icons as an alternative to jQuery UI 16x16px icons. New option `iconSet` allows to redefine the full set of icons used in jqGrid. Two sets are included out of the box: `iconSet: "jQueryUI"` (default because of compatibility with old jqGrid versions) and `iconSet: "fontAwesome"`. jqGrid allows to define custom `iconSet` and to use it in the same way like predefined `"jQueryUI"` and `"fontAwesome"`.
@@ -12,7 +12,7 @@ Overview of the main changes:
 * new callbacks and jQuery events are supported now. 
 * CSS of jqGrid is changed to be easy to combine with `bootstrap.css` and other.
 
-Some other important changes:
+### Some other important changes:
 
 * [custom filtering/searching operations](https://github.com/free-jqgrid/jqGrid/wiki/Custom-filtering-searching-Operation)
 * [improvement of `formatter: "showlink"`](https://github.com/free-jqgrid/jqGrid/wiki/improvement-of-formatter:-%22showlink%22)
