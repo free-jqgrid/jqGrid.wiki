@@ -83,7 +83,7 @@ Let us now that we have local grid with the items of data like
 ````
 and we want to define **new operation** which will allows to specify multiple alternative value for searching/filtering. For example the user can specify `10;20;30` in the `tax` column to search for any `tax` values from the list `10`, `20`, `30`. It corresponds `tax IN (10, 20 , 30)` operation of SQL.
 
-### The solution of the problem in free jqGrid 4.8
+### The solution of the problem implemented in free jqGrid 4.8
 
 To implement the custom searching in free jqGrid 4.8 we need to do the following:
 
