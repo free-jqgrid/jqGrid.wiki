@@ -56,8 +56,8 @@ var mydata = [
             address: { country: "USA" },
             birthday: "1961-08-04",
             resume: [
-                { year: 1961, event: "born" },
-                { year: 2008, event: "President of the United States of America" }
+                {year: 1961, event: "born"},
+                {year: 2008, event: "President of the United States of America"}
             ] }
     ];
 ```
