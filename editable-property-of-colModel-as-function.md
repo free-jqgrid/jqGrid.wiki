@@ -1,4 +1,4 @@
-To allow to editing in jqGrid one have to specify `editable` property in columns of `colModel` where we want to allow the editing. The allowed values of the `editable` property in jqGrid till 4.7 are `true` or `false` (default value). Sometime one have scenarios where one need to allow editing depend on some other conditions.
+To allow editing in jqGrid one have to specify `editable` property in columns of `colModel`, where we want to allow the editing. The allowed values of the `editable` property in jqGrid till 4.7 are `true` or `false` (default value). Sometime one have scenarios where one need to allow editing depend on some other conditions. The new feature of free jqGrid 4.8 provides the corresponding solution supporting callback functions as the value of `editable` property.
 
 For example one want allow to make changes in the order till the order is processed and the goods are sent. Let us we have grid with the columns `sent` and the column `ship_via` which allow to specify via which post the goods will be sent. If the value of `sent` column are boolean and we have **local** data then the definition of `editable` property in free jqGrid 4.8 can be
 ````JavaScript
@@ -14,8 +14,8 @@ For example one want allow to make changes in the order till the order is proces
 ````
 If we have not local data, then one can use `getRowData` or `getCell` instead of `getLocalRow`.
 
-The `option` parameter of `editable` contains the following properties:
-* `rowid` the rowid of the current row which will be validated whether editing is permitter. The value can be "_empty" in case of Add form.
+The `options` parameter of `editable` contains the following properties:
+* `rowid` the rowid of the current row which will be validated whether editing is permitted. The value can be "_empty" in case of Add form.
 * `iRow` - the index of the row. It can be `false` in case of Add form.
 * `mode` - it can be `"cell"` in case of cell editing, `"addForm"` or `"editForm"` in case of form editing and `"add"` or `"edit"` in case of inline editing.
 
