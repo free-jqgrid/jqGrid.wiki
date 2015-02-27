@@ -6,7 +6,8 @@ To read the outer part of the input data jqGrid uses `jsonReader`, `localReader`
 
 For example, let us we use `datatype: "json"` **with** `loadonce: true` and we have items of input data in the following format
 ```JavaScript
-{ id: 123, name: { first: "Albert", last: "Einstein" }, birthday: "1879-03-14", otherPropery: ... }
+{ id: 123, name: { first: "Albert", last: "Einstein" }, birthday: "1879-03-14",
+    otherPropery: ... }
 ```
 and we have the columns, `First Name`, `Last Name` and `Full Name` defined as 
 ```JavaScript
@@ -19,7 +20,8 @@ and we have the columns, `First Name`, `Last Name` and `Full Name` defined as
 ```
 After the first reading of the the server response jqGrid will save the results in `_index` and `data` internal parameter of jqGrid and will change `datatype` from `"json"` to `"local"`. The items of `data` array will be
 ```JavaScript
-{ _id_: "123", firstName: "Albert", lastName: "Einstein", fullName: "Albert Einstein", birthday: "1879-03-14" }
+{ _id_: "123", firstName: "Albert", lastName: "Einstein",
+    fullName: "Albert Einstein", birthday: "1879-03-14" }
 ```
 No other properties as the names of `colModel` will be saved in the items of `data`.
 
