@@ -39,21 +39,21 @@ The input information of the grid is the following array of items
 ```JavaScript
 var mydata = [
         { id: 10, name: {first: "Angela", last: "Merkel"},
-            adreess: { country: "Germany" },
+            address: { country: "Germany" },
             birthday: "1954-07-17",
             resume: [
                 {year: 1954, event: "born"},
                 {year: 2005, event: "Chancellor of Germany"}
             ] },
         { id: 20, name: {first: "Vladimir", last: "Putin"},
-            adreess: { country: "Russia" },
+            address: { country: "Russia" },
             birthday: "1952-10-07",
             resume: [
                 {year: 1952, event: "born"},
                 {year: 2000, event: "President of Russia"}
             ] },
         { id: 30, name: {first: "Barack", last: "Obama"},
-            adreess: { country: "USA" },
+            address: { country: "USA" },
             birthday: "1961-08-04",
             resume: [
                 { year: 1961, event: "born" },
@@ -71,9 +71,9 @@ colModel: [
         sorttype: function (cell) {
             return cell.last + " " + cell.first;
         } },
-    { name: "country", jsonmap: "adreess.country",
+    { name: "country", jsonmap: "address.country",
         sorttype: function (cell, item) {
-            return item.adreess.country;
+            return item.address.country;
         } },
     { name: "birthday", formatter: "date", sorttype: "date",
         formatoptions: { newformat: "d-M-Y" } }
