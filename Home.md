@@ -18,4 +18,4 @@ It contains currently short description of new features introduced by free jqGri
 * [improvement of `formatter: "showlink"`](https://github.com/free-jqgrid/jqGrid/wiki/improvement-of-formatter:-%22showlink%22)
 * [the `editable` property of `colModel` defined as function](https://github.com/free-jqgrid/jqGrid/wiki/editable-property-of-colModel-as-function)
 * [The usage of `jsonmap` with local data](https://github.com/free-jqgrid/jqGrid/wiki/The-usage-of-jsonmap-with-local-data)
-* ...
+* New `convertOnSave` and `saveLocally` callback which can be defined in `colModel` to simplify [editing of local data](https://github.com/free-jqgrid/jqGrid/wiki/Editing-of-local-data). The callbacks together with `jsonmap` allows to implement custom binding of `colModel` to local data from `data` option of jqGrid.
