@@ -1,3 +1,5 @@
+### Introduction. Searching and Filtering in jqGrid
+
 jqGrid support searching/filtering out of the box. One can use `filterToolbar` to add the searching toolbar to the grid and one can use `searchGrid` method of `navGrid` for searching (the dialog which allows to search in the data).
 
 If the user type in the searching toolbar and press <kbd>Enter</kbd> or of the user created some searching criteria and click "Find" button jqGrid set `search: true` option of jqGrid, set `filters` property of `postData` and reload the grid. jqGrid send `filters` property to the server in case of usage `datatype: "json"` or `datatype: "xml"` or implements the filtering of data locally in case of `datatype: "local"`.
@@ -22,6 +24,8 @@ The internal structure of `filters` property of `postData` is like on the exampl
 }
 ````
 which means the filter `name='test1' OR (name='test2' AND ship_via<>'FE')`.
+
+### The state of the problem in jqGrid 4.7 and earlier version
 
 The problem is: the list of operations in jqGrid till version 4.7 is predefined and can't be extended. Moreover some operations are not allows (or are implemented incorrectly) in case of local filtering/searching. The list of posible values of `op` property used in `rules` of `filters` is the following
 
@@ -63,7 +67,7 @@ The method `filterToolbar` supports additionally short *operands* name for above
 * `"nu"` - "#"
 * `"nn"` - "!#"
 
-So tree elements defines the searching/filter operation:
+Thus tree elements defines the searching/filter operation:
 * the operation name, like `"eq"`
 * the operand name, like `"=="`
 * the text displayed in Searching Dialog or in the operation menu of the Searching Filter (in case of usage the option `searchOperators: true` of the method `filterToolbar`). Like "equal" text.
@@ -79,9 +83,13 @@ Let us now that we have local grid with the items of data like
 ````
 and we want to define **new operation** which will allows to specify multiple alternative value for searching/filtering. For example the user can specify `10;20;30` in the `tax` column to search for any `tax` values from the list `10`, `20`, `30`. It corresponds `tax IN (10, 20 , 30)` operation of SQL.
 
+### The solution of the problem in free jqGrid 4.8
+
 To implement the custom searching in free jqGrid 4.8 we need to do the following:
-1. We need to choose the set names of new operation which jqGrid should use. Let us we have chosen the names `"nIn"` `"nIN"` and `"numeric IN"`, for the new "numeric IN" operation, which corresponds the names ``"eq"``, `"=="`, "equal" of the standard built-in `eq` operation.
-2) we need define `customSortOperations` parameter of jqGrid
+
+1) We need to choose the set names of new operation which jqGrid should use. Let us we have chosen the names `"nIn"` `"nIN"` and `"numeric IN"`, for the new "numeric IN" operation, which corresponds the names ``"eq"``, `"=="` and `"equal"` of the standard built-in `eq` operation.
+
+2) We need to define `customSortOperations` parameter of jqGrid
 ````JavaScript
 customSortOperations: {
     nIn: {
@@ -90,7 +98,13 @@ customSortOperations: {
     }
 }
 ````
-3) To implement the searching/filtering *locally* jqGrid need to know how to *implement* the filtering by new `"nIn"` operation. One have to add one callback to jqGrid as a callback under free name, for example `myCustomIn` and specify the name of the callback under `funcName` property of the item of `customSortOperations`:
+
+3) one should add `nIn` operation in the list of operations supported by the column `tax`:
+````JavaScript
+{ name: "tax", ..., searchoptions: { sopt: ["nIn", "eq", "ne", ...] } }
+````
+
+4) To implement the searching/filtering *locally* jqGrid need to know how to *implement* the filtering by new `"nIn"` operation. One have to add the `filter` callback:
 ````JavaScript
 customSortOperations: {
     nIn: {
@@ -111,10 +125,6 @@ customSortOperations: {
     }
 }
 ````
-4) one should add `nIn` operation in the list of operations supported by the column `tax`:
-````JavaScript
-{ name: "tax", ..., searchoptions: { sopt: ["nIn", "eq", "ne", ...] } }
-````
 For example if the user types `10;20;30` in the searching toolbar over the column `tax` then `filter` callback will be called by jqGrid with every item of the local data. The `item` property of `options` will be initialized to the value of the data (for example `{ name: "test2", tax: 23.45, ... }`), the `cmName` property will be initialized by the name of the column `"tax"` and the `searchValue` property will be initialized by the value `"10;20;30"`. The implementation of the `filter` could be the following for example
 ````JavaScript
 filter: function (options) {
@@ -128,7 +138,7 @@ filter: function (options) {
     return $.inArray(fieldData, data) >= 0;
 }
 ````
-The local variable `fieldData` will be initialized to the value `23.45` of the input item (`options.cmName="tax"`, `options.item={..., tax: 23.45, ...}`). The expression `options.searchValue.split(";")` convert the searching value `"10;20;30"` to array of string items: `["10", "20", "30"]` and by using [jQuery.map](http://api.jquery.com/jquery.map/) we convert every from the value to `number` JavaScript type. As the result the local variable `data` will be initialized to `[10, 20, 30]`. Finally we use [jQuery.inArray](http://api.jquery.com/jquery.inarray/) to verify whether the value `23.45` (the value of `tax` field of the `item`) is in the list of the values asked by the user `[10, 20, 30]`. The callback `myCustomIn` returns `false` in the case.
+The local variable `fieldData` will be initialized to the value `23.45` which was read from the `tax` field of the input item (`options.cmName="tax"`, `options.item={..., tax: 23.45, ...}`). The expression `options.searchValue.split(";")` converts the searching value `"10;20;30"` to array of string items: `["10", "20", "30"]` and by using [jQuery.map](http://api.jquery.com/jquery.map/) we convert every from the value to `number` JavaScript type. As the result the local variable `data` will be initialized to `[10, 20, 30]`. Finally we use [jQuery.inArray](http://api.jquery.com/jquery.inarray/) to verify whether the value `23.45` (the value of `tax` field of the `item`) is in the list of the values asked by the user `[10, 20, 30]`. The callback `myCustomIn` returns `false` in the case.
 
 [The demo](http://www.ok-soft-gmbh.com/jqGrid/OK/customFilterOperartion.htm) demonstrates the usage of custom operation in the searching toolbar.
 [Another demo](http://www.ok-soft-gmbh.com/jqGrid/OK/customSearchOperartion.htm) demonstrates the usage of custom operation in the searching dialog.
