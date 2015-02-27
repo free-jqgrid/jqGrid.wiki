@@ -1,21 +1,28 @@
-jqGrid contains predefined `formatter: "showlink"` which allow to construct `<a>` element based on the input value of the cell and some additional options specified in `formatoptions`. It's `baseLinkUrl`, `showAction`, `addParam`, `target`, `idName` options. Old versions of jqGrid (till 4.7) allows to construct the `<a>` element in the following form (see [here](https://github.com/tonytomov/jqGrid/blob/v4.7.0/js/jquery.fmatter.js#L157-L160)):
+### Introduction. Predefined `formatter: "showlink"`
+
+jqGrid contains predefined `formatter: "showlink"` which allows to construct anchor HTML element `<a>` based on the input value of the cell and some additional options specified in `formatoptions`. The following options can be included in `formatoptions`: `baseLinkUrl`, `showAction`, `addParam`, `target`, `idName`. The old versions of jqGrid (till 4.7) allows to construct the `<a>` element in the following form (see [here](https://github.com/tonytomov/jqGrid/blob/v4.7.0/js/jquery.fmatter.js#L157-L160)):
 ```JavaScript
 "<a " + (op.target ? "target=" + op.target : "") +
     ' href="' + (op.baseLinkUrl + op.showAction + '?' +
         op.idName + '=' + opts.rowId + op.addParam) + '">' +
     cellval + "</a>"
 ```
+
+### The state of the problem in jqGrid 4.7 and earlier version
+
 One can see some problems in the construct. I include just some examples of the existing problem:
 
-1. the value of `href` is *static*. One can't place rowid, for example, *inside* of URL to access RESTfull services.
+1. The value of `href` is *static*. One can't place rowid, for example, *inside* of URL to access RESTfull services.
 2. Symbols `?` and `=` will be *always* added.
-3. there are no way to encode the inserted values by calling of `encodeURIComponent` function for example. So one can have problems with rowids which have special characters.
-4. The value `cellval` will be displayed to the user as it be. One have no way to construct the URL for example and to place inside of `<a>...</a>` some another next.
+3. There are no way to encode the inserted values by calling of `encodeURIComponent` function for example. So one can have problems if rowids contains special characters.
+4. The value `cellval` will be displayed to the user as it be. One have no way to construct dynamic URL for example and to place some another text inside of `<a>...</a>`.
 5. One can't use the values from *another columns* to construct the URL or the text displayed in the anchor.
 
 Because of the restrictions one have to use frequently custom formatters to generate the link instead of usage `formatter: "showlink"`.
 
-New version of `formatter: "showlink"` support of course all old options `formatoptions` properties, but the properties can be *functions*. All the functions get have object parameter which contains information which can be helpful to construct the results. It's
+### The improvements of `formatter: "showlink"` implemented in free jqGrid 4.8
+
+New version of `formatter: "showlink"` supports of course all old options `formatoptions` properties, but the properties can be *functions*. All the callback functions get the object parameter, which contains the information, which can be helpful to construct the results. The parameter have the following properties:
 * `cellValue` - the cell value 
 * `rowid` - the rowid
 * `rowData` - object which contains information *all* columns of the row. It's the same object which one have as parameter of custom formatter.
