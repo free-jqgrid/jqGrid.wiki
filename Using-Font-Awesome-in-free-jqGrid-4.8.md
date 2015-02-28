@@ -22,4 +22,4 @@ Alternatively one can download standalone version of all requeied files from [he
 
 2) add `iconSet: "fontAwesome"` option to the grid.
 
-The usage of Font Awesome is recommended way for usage of free jqGrid. The default value of `iconSet` is `"jQueryUI"` instead of `"fontAwesome"` only because one require to include Font Awesome to be able to use `iconSet: "fontAwesome"` option. **Only because of the compatibility reasons we use `"jQueryUI"` as default value of `iconSet`.**
+The usage of Font Awesome is recommended way for usage of free jqGrid. The default value of `iconSet` is `"jQueryUI"` instead of `"fontAwesome"` only because one require to include Font Awesome to be able to use `iconSet: "fontAwesome"` option. **Only because of the compatibility reasons we use `"jQueryUI"` as default value of `iconSet`, but we recommend to include `font-awesome.min.css` in your project and to use `iconSet: "fontAwesome"` option.**
