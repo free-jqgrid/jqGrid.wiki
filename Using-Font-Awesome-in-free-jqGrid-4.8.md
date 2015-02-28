@@ -14,12 +14,12 @@ Many parts of the code of jqGrid was changed to remove fix codding of classes na
 
 1) Include the CSS file with the fonts
 
-I recommend to use URL from soem CDN
+I recommend to use URL from some CDN, for example from netdna.bootstrapcdn.com:
 ````HTML
-<link rel="stylesheet" href="http://netdna.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="//netdna.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
 ````
+Alternatively one can download standalone version of all requeied files from [here](http://fontawesome.io/) and include in your project. See [the documentation](http://fontawesome.io/get-started/) for more details.
 
-2) add `iconSet: "fontAwesome"` option to the grid
+2) add `iconSet: "fontAwesome"` option to the grid.
 
-
-
+The usage of Font Awesome is recommended way for usage of free jqGrid. The default value of `iconSet` is `"jQueryUI"` instead of `"fontAwesome"` only because one require to include Font Awesome to be able to use `iconSet: "fontAwesome"` option. **Only because of the compatibility reasons we use `"jQueryUI"` as default value of `iconSet`.**
