@@ -40,6 +40,12 @@ Finally free jqGrid 4.8 allows to use not only 16x16px jQuery UI icons, but to u
 
 ![navBar with Font Awesome](http://www.ok-soft-gmbh.com/jqGrid/OK/navButtons0-4.png)
 
+The jQuery UI icons looks after usage of zoom not so nice. Font Awesome icons have no problems with scaling. Compare the navigator bar with jQuery UI icons and the navigator bar which uses Font Awesome icons after 200% zoom:
+
+![jQueryUI icons under 200% zoom](http://www.ok-soft-gmbh.com/jqGrid/OK/navButtons0-zoom200.png)
+
+![Font Awesome icons under 200% zoom](http://www.ok-soft-gmbh.com/jqGrid/OK/navButtons0-4-zoom200.png)
+
 The following demos shows the possibilities of the new navigator bar
 
 * [navButtons0](http://www.ok-soft-gmbh.com/jqGrid/OK/navButtons0.htm) - demonstrates resizeable navigator bar with icons only
