@@ -1,6 +1,8 @@
 ### Introduction.
 
-jqGrid contains many places where different jQuery UI icons will be used. The icons have the size 16x16px and are implemented as PNG files. As the result the icons looks not nice after scaling on modern devices having large DPI size. Some times ago I hoped that jQuery UI will create soon vector based icons too. I posted [the question](http://stackoverflow.com/q/16102489/315935) and [the feature request](https://forum.jquery.com/topic/is-it-time-to-replace-png-icons-of-jquery-ui-css-framework-with-vector-based-web-fonts), but the situation with jQuery UI icons is still on the same level as before.
+jqGrid contains many places where different jQuery UI icons will be used. The icons have the size 16x16px and are implemented as PNG files. As the result the icons looks not nice after scaling on modern devices having large DPI size.
+
+Some times ago I hoped that jQuery UI will create soon vector based icons too. I posted [the question](http://stackoverflow.com/q/16102489/315935) and [the feature request](https://forum.jquery.com/topic/is-it-time-to-replace-png-icons-of-jquery-ui-css-framework-with-vector-based-web-fonts), but the situation with jQuery UI icons is still on the same level as before.
 
 ### The state of the problem in jqGrid 4.7 and earlier version
 
