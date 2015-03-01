@@ -10,6 +10,6 @@ We suggest to set `color` and `font-weight` explicitly for selects `.ui-datepick
 .ui-datepicker select.ui-datepicker-month {
     color: black;  /* the same color like in .ui-widget-header */
     font-weight: normal;
-    width: 48%; /* fix width in Chrome at 100 zoom */
+    width: 48%; /* fix width in Chrome at 100% zoom */
 }
 ```
