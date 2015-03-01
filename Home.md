@@ -10,7 +10,7 @@ It contains currently short description of new features introduced by free jqGri
 * Many small improvements in the usage of jqGrid. For example including of `grid.locale-en.js` is now optional. Creating empty `<div id="pager"></div>` is optional. One can use `pager` option with `true` value. In the case jqGrid generate itself the `<div>` with unique id. One can create jqGrid with small number of options. Default values for many option will be set dynamically based on the options specified during creating. We tried still to hold maximal compatibility with the previous versions of jqGrid.
 * The options of many internal methods of jqGrid used by editing and searching can now be specified as jqGrid options. So one have one place where one can specify an editing option like `keys: true` option of inline editing and the option will be used in any kind of using of corresponding methods (`formatter: "actions"`, `inlineNav` or direct call of `editRow` or `addRow`). See [here](https://github.com/free-jqgrid/jqGrid/wiki/New-style-of-usage-options-of-internal-methods) for more details.
 * new callbacks and jQuery events are supported now. 
-* CSS of jqGrid is changed to be easy to combine with `bootstrap.css` and other.
+* CSS of jqGrid is changed to be easy to combine with `bootstrap.css` and other. The only known compatibility problem and the workaround is described [here](https://github.com/free-jqgrid/jqGrid/wiki/Compatibility-issues#user-content-compatibility-with-bootstrap-3x).
 
 ### Some other important changes:
 
