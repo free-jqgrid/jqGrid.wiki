@@ -132,9 +132,9 @@ $.extend(true, $.jgrid, {
     icons: {
         myFontAwesome: $.extend(true, {}, $.jgrid.icons.fontAwesome, {
                            sort: {
-                               common: "",                 // remove "fa-lg"
-                               asc: "fa-sort-amount-asc",  // replace "fa-sort-asc"
-                               desc: "fa-sort-amount-desc" // replace "fa-sort-desc"
+                               common: "",                 //remove "fa-lg"
+                               asc: "fa-sort-amount-asc",  //replace "fa-sort-asc"
+                               desc: "fa-sort-amount-desc" //replace "fa-sort-desc"
                            }
                        })
     }
