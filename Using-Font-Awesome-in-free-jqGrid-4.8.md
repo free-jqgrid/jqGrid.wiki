@@ -18,7 +18,8 @@ Many parts of the code of jqGrid was changed to remove fix codding of classes na
 
 I recommend to use URL from some CDN, for example from netdna.bootstrapcdn.com:
 ````HTML
-<link rel="stylesheet" href="//netdna.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+<link rel="stylesheet" 
+      href="//netdna.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
 ````
 Alternatively one can download standalone version of all requeied files from [here](http://fontawesome.io/) and include in your project. See [the documentation](http://fontawesome.io/get-started/) for more details.
 
