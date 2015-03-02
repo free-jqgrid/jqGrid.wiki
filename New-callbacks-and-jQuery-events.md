@@ -48,6 +48,23 @@ TreeGrid hold the information about grid nodes locally in `data` array. All abov
 
 #### Changes/Enhancements of `onPaging` callback
 
+The main problems of `onPaging` callback in jqGrid 4.5-4.7:
+* the moment of calling is very early
+* the callback get almost no information in the parameter which could help to decide whether to return `false` to prevent the paging request or not. The callback have to get manually all the information using the internal knowledge of jqGrid structures. The case when both top and the bottom pagers are used is the mostly difficult. The implementations of callbacks could take in consideration not all cases and so there can contains hidden errors.
+* [the documentation](http://www.trirand.com/jqgridwiki/doku.php?id=wiki:pager#events) of `onPaging` callback says that the `pgButton` parameter will be `"first"`, `"last"`, `"prev"`, `"next"` in case on clicking on the pager buttons. On the other side many latest versions of jqGrid (till 4.7) use `id` of the button as the value of `pgButton` parameter. So the value can be something like 
+
+One can read more details about the existing problem in [the answer](http://stackoverflow.com/a/28634482/315935) or more old one: [this](http://stackoverflow.com/a/9733097/315935), [this](http://stackoverflow.com/a/26343757/315935), [this](http://stackoverflow.com/a/14336303/315935) and other.
+
+Free jqGrid change the value of the `pgButton` parameter to documented values `"first"`, `"last"`, `"prev"`, `"next"`, `"records"` and `"user"`. It's clear that it can produce small compatibility issue, but one have to fix the existing bug in the usage of wrong values of `pgButton` parameter.
+
+Additionally free jqGrid adds the second object parameter, which we can name for example as `options`, to `onPaging` callback, which contains all information which can be needed by the callback. The object `options` contains the following properties:
+* `newPage` - new value of the page which is requested to be displayed.
+* `currentPage` - the value of `page` parameter converted to integer. 
+* `lastPage` - the value of `lastpage` parameter converted to integer. It's the value of last page of data known by jqGrid. In case of grid with remote `datatype` (`"json"` or `"xml"`) the real value of the last page can be change and have now another value.
+* `currentRowNum` - the value of `rowNum` parameter converted to integer. It contains the number of rows per page.
+* `newRowNum` - the new value of the number of rows per page.
+
+
 #### new `selectFilled` callback and `jqGridSelectFilled` event
 
 
