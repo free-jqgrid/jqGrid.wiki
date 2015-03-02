@@ -67,5 +67,13 @@ Additionally free jqGrid adds the second object parameter, which we can name for
 
 #### new `selectFilled` callback and `jqGridSelectFilled` event
 
+There is one common problem in the usage of `dataUrl` property of editing or searching (the property of `editoptions` or `searchoptions`). There is no callback/event till the version 4.7 of jqGrid, which will be called **after** the corresponding `<select>` is filled. It's a problem if one want to initialize some plugin (like multiselect or select2 plugins for example) with the data loaded in the `<select>`. One have to use the tricks and to use `buildSelect` only to know the moment of receiving the server response from `dataUrl`.
 
+Free jqGrid 4.8 solve the problem by introducing of new callback `selectFilled`, which can be defined inside of `editoptions` or `searchoptions`. One can use `jqGridSelectFilled` event for the same goal. The callback/event get one `options` parameters which have the following properties:
+* `elem` - DOM element of the `<select>` which is full filled with the data now
+* `options` - contains `editoptions` or `searchoptions`
+* `cm` - the item of `colModel` where the select is defined
+* `cmName` - the name of the column (`cm.name`)
+* `iCol` - the index of `cm` inside of `colModel`
 
+To be conform with other ways of filling, the event `jqGridSelectFilled` and the callback `selectFilled` will be called at the end of filling `<select>` event if one uses `values` property of `editoptions` or `searchoptions` instead of `dataUrl` property.
