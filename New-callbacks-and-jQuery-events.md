@@ -33,6 +33,19 @@ Free jqGrid creates common internal methods `$.jgrid.fullBoolFeedback`, `$.jgrid
 
 #### new TreeGrid events/callbacks
 
+The following new callbacks/events are supported now in free jqGrid 3.8
+
+* `treeGridBeforeExpandRow` callback, `jqGridTreeGridBeforeExpandRow` event. There will be called at the beginning of `expandRow` method.
+* `treeGridAfterExpandRow` callback, `jqGridTreeGridAfterExpandRow` event. There will be called at the end of `expandRow` method.
+* `treeGridBeforeCollapseRow` callback, `jqGridTreeGridBeforeCollapseRow` event. There will be called at the beginning of `collapseRow` method.
+* `treeGridAfterCollapseRow` callback, `jqGridTreeGridAfterCollapseRow` event. There will be called at the end of `collapseRow` method.
+* `treeGridBeforeExpandNode` callback, `jqGridTreeGridBeforeExpandNode` event. There will be called at the beginning of `expandNode` method.
+* `treeGridAfterExpandNode` callback, `jqGridTreeGridAfterExpandNode` event. There will be called at the end of `expandNode` method.
+* `treeGridBeforeCollapseNode` callback, `jqGridTreeGridBeforeCollapseNode` event. There will be called at the beginning of `collapseNode` method.
+* `treeGridAfterCollapseNode` callback, `jqGridTreeGridAfterCollapseNode` event. There will be called at the end of `collapseNode` method.
+
+TreeGrid hold the information about grid nodes locally in `data` array. All above callback get the only parameter in the callback/event (if one don't calculate the first Event parameter of every jQuery event). The parameter is object with two properties: `rowid` and `item`, there the `item` represent the element of `data` which corresponds the current row/node.
+
 #### Changes/Enhancements of `onPaging` callback
 
 #### new `selectFilled` callback and `jqGridSelectFilled` event
