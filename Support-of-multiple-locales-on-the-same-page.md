@@ -12,3 +12,4 @@ Additionally every `grid.locale-XX.js` set/overwrite `$.jgrid.defaults.locale` w
 
 ![multilang](http://www.ok-soft-gmbh.com/jqGrid/OK/multiling.png)
 
+See [the demo](http://www.ok-soft-gmbh.com/jqGrid/OK/MultiLingual.htm)
