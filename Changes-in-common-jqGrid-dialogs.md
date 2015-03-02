@@ -8,6 +8,6 @@ One more common problem of the dialog methods was the behavior on closing. By de
 
 The code of `jqModal.js` and `jqDnR.js` plugins included in jqGrid 4.7 and earlier is difficult to read and understand. The code looks like much more as minimized code as the original JavaScript code.
 
-Free jqGrid 4.8 contains a lot of renaming and reformatting of the code of `jqModal.js` and `jqDnR.js` to make it more readable. Additionally is the code of `jqDnR.js` changed to support drag and drop and resizing of dialogs on touch devices like iPad and the touch events of Windows 8.
+Free jqGrid 4.8 contains a lot of renaming and reformatting of the code of `jqModal.js` and `jqDnR.js` to make it more readable. Additionally is the code of `jqDnR.js` changed to support drag and drop and resizing of dialogs on **touch devices** like iPad and the touch events of Windows 8.
 
 Free jqGrid changed the behavior on closing of Add/Edit/Search/Delete form so that the form will be distorted by default. Only the width, height and the position of the corresponding Dialog will be saved by default. On the next opening of the same dialog the previous width, height and the position will be used. If `recreateForm: true` option or `recreateFilter: true` option will be used then the saved width, height and the position will be ignored.
