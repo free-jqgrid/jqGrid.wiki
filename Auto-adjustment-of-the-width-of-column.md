@@ -34,6 +34,6 @@ If the grid uses `compact: true` style of resizing then the width of the columns
 
 ![auto-resizing in action](http://www.ok-soft-gmbh.com/jqGrid/OK/Auto-resizing-compact.gif)
 
-### Auto-resizing of columns on grid load
+#### Auto-resizing of columns on grid load
 
 One more feature is the option Boolean option `autoresizeOnLoad`. The option `autoresizeOnLoad: true` follows to resizing of *all autoResizable columns on every grid load* (after `loadComplete`). There are exist the method `autoResizeAllColumns` which do the resizing. The method will be called internally by jqGrid.
