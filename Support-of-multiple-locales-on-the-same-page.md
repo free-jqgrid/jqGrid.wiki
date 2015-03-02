@@ -8,4 +8,7 @@ In [the old post](http://www.trirand.com/blog/?page_id=393/feature-request/small
 
 Free jqGrid 4.8 contains changes structure of all locale files `grid.locale-XX.js`. All locale specific settings are moved under `$.jgrid.locales.LOCALE_NAME.`. For example the file `grid.locale-en.js` defines the settings under `$.jgrid.locales."en-US".`, `grid.locale-de.js` defines the settings under `$.jgrid.locales.de.` and the same settings one more time under `$.jgrid.locales."de-DE".` and so on. Every `grid.locale-XX.js` defines new settings at least under one more sub-branch of `$.jgrid.locales.`.
 
-Additionally every `grid.locale-XX.js` set/overwrite `$.jgrid.defaults.locale` which specifies default value of `locale` option of jqGrid. So if one don't include `locale` option it will be used the locale of the last included `grid.locale-XX.js` file. On the other side one can include on one page multiple locales like `grid.locale-en.js`, `grid.locale-de.js` and `grid.locale-ru.js` and use different locales for different grids/subgrids.
+Additionally every `grid.locale-XX.js` set/overwrite `$.jgrid.defaults.locale` which specifies default value of `locale` option of jqGrid. So if one don't include `locale` option it will be used the locale of the last included `grid.locale-XX.js` file. On the other side one can include on one page multiple locales like `grid.locale-en.js`, `grid.locale-de.js` and `grid.locale-ru.js` and use different locales for different grids/subgrids. As the result the subgrids could looks like on the picture below
+
+![multilang](http://www.ok-soft-gmbh.com/jqGrid/OK/multiling.png)
+
