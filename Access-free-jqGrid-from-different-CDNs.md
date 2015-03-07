@@ -4,7 +4,7 @@ Content delivery network (CDNs) can improve the loading time of JavaScript files
 
 #### Access from cdnjs
 
-To access free jqGrid 4.8 from cdnjs one can use the following URLs
+To access free jqGrid 4.8 from [cdnjs](https://cdnjs.com/libraries/free-jqgrid) one can use the following URLs
 ```html
 <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.8.0/css/ui.jqgrid.css">
 <script src="//cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.8.0/js/i18n/grid.locale-de.js"></script>
