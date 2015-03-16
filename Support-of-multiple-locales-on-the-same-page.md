@@ -6,7 +6,7 @@ In [the old post](http://www.trirand.com/blog/?page_id=393/feature-request/small
 
 ### Solution of the problem in free jqGrid 4.8
 
-Free jqGrid 4.8 contains changes structure of all locale files `grid.locale-XX.js`. All locale specific settings are moved under `$.jgrid.locales.LOCALE_NAME.`. For example the file `grid.locale-en.js` defines the settings under `$.jgrid.locales."en-US".`, `grid.locale-de.js` defines the settings under `$.jgrid.locales.de.` and the same settings one more time under `$.jgrid.locales."de-DE".` and so on. Every `grid.locale-XX.js` defines new settings at least under one more sub-branch of `$.jgrid.locales.`.
+Free jqGrid 4.8 contains changes structure of all locale files `grid.locale-XX.js`. All locale specific settings are moved under `$.jgrid.locales.LOCALE_NAME.`. For example the file `grid.locale-en.js` defines the settings under `$.jgrid.locales["en-US"].`, `grid.locale-de.js` defines the settings under `$.jgrid.locales.de.` and the same settings one more time under `$.jgrid.locales["de-DE"].` or `$.jgrid.locales.de.` and so on. Every `grid.locale-XX.js` defines new settings at least under one more sub-branch of `$.jgrid.locales.`. For example `$.jgrid.errors.errcap` can be found now under `$.jgrid.locales["en-US"].errors.errcap` or `$.jgrid.locales.de.errors.errcap`.
 
 To access locale specific settings it's recommended to use `getGridRes` method. It allows to access to the final string setting with the code like
 ```JavaScript
