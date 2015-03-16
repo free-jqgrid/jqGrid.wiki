@@ -10,14 +10,14 @@ Free jqGrid 4.8 contains changes structure of all locale files `grid.locale-XX.j
 
 To access locale specific settings it's recommended to use `getGridRes` method. It allows to access to the final string setting with the code like
 ```JavaScript
-var $grid = $("#myGrid"), titleOfErrorDialog = $grid.jqGrid("getGridRes", "errors.errcap");
+var $grid = $("#myGrid"),
+    titleOfErrorDialog = $grid.jqGrid("getGridRes", "errors.errcap");
 ```
 or one can get the object with subset of settings and then access the corresponding properties:
 ```JavaScript
 var $grid = $("#myGrid"), errorStrings = $grid.jqGrid("getGridRes", "errors"),
     titleOfErrorDialog = errorStrings.errcap;
 ```
-
 Additionally every `grid.locale-XX.js` set/overwrite `$.jgrid.defaults.locale` which specifies default value of `locale` option of jqGrid. So if one don't include `locale` option it will be used the locale of the last included `grid.locale-XX.js` file. On the other side one can include on one page multiple locales like `grid.locale-en.js`, `grid.locale-de.js` and `grid.locale-ru.js` and use different locales for different grids/subgrids. As the result the subgrids could looks like on the picture below
 
 ![multilang](http://www.ok-soft-gmbh.com/jqGrid/OK/multiling.png)
