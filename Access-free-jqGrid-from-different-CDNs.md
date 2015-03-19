@@ -1,6 +1,6 @@
 ### Introduction
 
-Content delivery network (CDNs) can improve the loading time of JavaScript files and to increase the probability that the client *have already* the files in the web browser cache. Free jqGrid are already placed on public CDNs. We recommend to use the described below origins in all cases if the clients have access to Internet.
+Content delivery network (CDNs) can improve the loading time of JavaScript files and to increase the probability that the client *already have* the files in the web browser cache. Free jqGrid are already placed on public CDNs. We recommend to use the described below origins in all cases if the clients have access to Internet.
 
 #### Access from cdnjs
 
