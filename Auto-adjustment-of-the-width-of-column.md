@@ -6,14 +6,14 @@ Some time ago I suggested `setColWidth` method which I posted [here](https://git
 
 ### Auto-resizing in free jqGrid 4.8
 
-The method `setColWidth` is now the part of free jqGrid 4.8. It provide the basis of changing the width of columns. The method `autoWidthColumns` has been completely rewritten. New `autoResizable` property of `colModel` has been introduced. One can use for example `cmTemplate: { autoResizable: true }` to set the property in all columns of `colModel`. If the property is defined the content of every cell and every column header will be wrapped in additional `<span class="ui-jqgrid-cell-wrapper"></span>` element. All predefined formatters and unformatters of jqGrid are modified to support the wrapping. The unformatters unwrap the `<span>` automatically. Auto-resizing of columns is now a core feature of free-jqGrid 4.8.
+The method `setColWidth` is now a core part of free jqGrid 4.8. It provides the ability to change the width of columns. The method `autoWidthColumns` has been completely rewritten.  A new `autoResizable` property of `colModel` has been introduced. One can use for example `cmTemplate: { autoResizable: true }` to set the property in all columns of `colModel`. If the property is defined, the content of every cell and every column header will be wrapped in additional `<span class="ui-jqgrid-cell-wrapper"></span>` element. All predefined formatters and unformatters of jqGrid are modified to support the wrapping. The unformatters unwrap the `<span>` automatically. Auto-resizing of columns is now a core feature of free-jqGrid 4.8.
 
 The method `setColWidth` has three parameters:
 * `iCol` - integer index of column in `colModel` or the column name.
-* `newWidth` - the number, which specify new value of the `width` of the column
-* `adjustGridWidth` - Boolean, which specify whether the grid width needed be adjust on the difference of the width of the column.
+* `newWidth` - the number, which specifies the new value of the `width` of the column
+* `adjustGridWidth` - Boolean, which specifies whether the grid width needs to be adjusted by the difference of the width of the column.
 
-A new method `getAutoResizableWidth`, with `iCol` as the only parameters, allows you to set the maximal width of the content of all cells in the specified column. The returned value takes into consideration the column header too. The result of calculation depends of properties of `autoResizing` object which can be defined in column of `colModel` or as the parameter of jqGrid with the same name. The column should have `autoResizable: true` property.
+Another new method `getAutoResizableWidth`, with `iCol` as the only parameters, allows you to set the maximal width of the content of all cells in the specified column. The returned value takes into consideration the column header too. The result of the calculation depends on properties of the `autoResizing` object which can be defined in column of `colModel` or as the parameter of jqGrid with the same name. The column should have `autoResizable: true` property.
 
 The following properties can be defined in `autoResizing` of `colModel`:
 * `minColWidth` - the number value which defined the minimal width allowed for the column
