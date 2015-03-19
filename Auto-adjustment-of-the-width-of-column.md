@@ -1,6 +1,6 @@
 ### Introduction
 
-jqGrid 4.7 and earlier set column width based on the value of `width` property of `colModel` items. jqGrid don't contains any method which allows to adjust the width later to some another value. There are no way to calculate the width of the column based on the width of contents in the cells of the column and the width of the content in the column header.
+jqGrid 4.7 and earlier set column width based on the value of `width` property of `colModel` items. jqGrid doesn't contain any method which allows the adjustment of the width later to another value. There are no way to calculate the width of the column based on the width of contents in the cells of the column and the width of the content in the column header.
 
 Some time ago I suggested `setColWidth` method which I posted [here](https://github.com/OlegKi/jqGrid-plugins) and described in [the answer](http://stackoverflow.com/a/20030652/315935). The method together with `autoWidthColumns` was the base of the solution implemented in free jqGrid 4.8.
 
