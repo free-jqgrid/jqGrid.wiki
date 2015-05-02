@@ -147,3 +147,5 @@ addParam: function (options) {
     });
 }
 ```
+
+OnClick callback should also described here
