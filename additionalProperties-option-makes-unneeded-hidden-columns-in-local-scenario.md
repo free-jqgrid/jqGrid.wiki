@@ -12,6 +12,6 @@ The implementation of TreeGrid in jqGrid 4.7 and in free jqGrid 4.8 is so that t
 
 During reading input data jqGrid read all data for `colModel` skipping three reserved columns `"rn"` (created in case of usage `rownumbers: true` option), `"cb"` (created in case of usage `multiselect: true` option) and `"subgrid"` (created in case of usage `subGrid: true` option). Old version of jqGrid (or free jqGrid) have no direct possibility to read and to save locally additional properties of every item of input data.
 
-New `additionalProperties` option allows to specify array of properties which needed be read from every item of input data. In case of usage TreeGrid jqGrid insert the properties of `treeReader` (`level`, `parent`, `isLeaf`, `expanded`, `loaded` and `icon` in case of usage `treeGridModel: "adjacency"`) at the beginning of `additionalProperties` array. It makes unneeded to extend `colModel` with the data.
+New `additionalProperties` option allows to specify array of properties which needed be read from every item of input data. In case of usage TreeGrid jqGrid insert the properties of `treeReader` (`level`, `parent`, `isLeaf`, `expanded`, `loaded` and `icon` in case of usage `treeGridModel: "adjacency"`) at the end of `additionalProperties` array. It makes unneeded to extend `colModel` with the data.
 
 To read any custom properties of input items and to save the values in `data` together with other data one need just specify the names of the properties in the `additionalProperties` array.
