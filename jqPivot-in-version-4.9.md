@@ -30,13 +30,35 @@ To build such grid we need *dynamically* build `colModel` of jqGrid based on the
 }
 ```
 It could be many items of data having `CategoryName: "Baby"`, but we want to group all the data together in one row of the output grid. Such option, which build the rows of resulting grid will be named as `xDimension`.
-````
+```JavaScript
 xDimension: [
     { dataName: "CategoryName", label: "Category Name" }
 ]
-````
+```
 The items of `xDimension` defines not only the rows in the resulting grids, but the fist columns too. One have to define at least one item in `xDimension`, but it's possible to define multiple `xDimension`. jqGrid will use grouping by the second item of `xDimension` automatically. One can have additionally add grouping. So that one can collapse the items to see overview and to expand group to see details:
 ![p2](http://ok-soft-gmbh.com/jqGrid/OK/jqPivot2.png)
 ![p1](http://ok-soft-gmbh.com/jqGrid/OK/jqPivot1.png)
 
-The input data contains many different items of data with year, mouth and week name. We need collect all different values of the items, to build unique combinations of the y-vector (year, mouth, week name). All different values of the y-vector defines columns of the grid.
+We will use below the following input data
+```JavaScript
+[
+    { "CategoryName": "Baby", "Price": "193.81", "sellmonth": "7",  "sellyear": "2011", "week": "first", ... },
+    { "CategoryName": "Mom",  "Price": "93.81",  "sellmonth": "12", "sellyear": "2011", "week": "first", ... },
+    { "CategoryName": "none", "Price": "93.81",  "sellmonth": "12", "sellyear": "2011", "week": "second", ... },
+    { "CategoryName": "none", "Price": "93.81",  "sellmonth": "12", "sellyear": "2011", "week": "third", ... },
+    { "CategoryName": "none", "Price": "105.37", "sellmonth": "12", "sellyear": "2011", "week": "third", ... },
+    { "CategoryName": "none", "Price": "93.81",  "sellmonth": "12", "sellyear": "2015", "week": "second", ... }
+]
+```
+and will display the pivot
+![pivot example1](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot0.png)
+
+The input data contains many different items of data with year, mouth and week name:
+```JavaScript
+{"sellyear": "2011", "sellmonth": "7",  "week": "first", ...}
+{"sellyear": "2011", "sellmonth": "12", "week": "first", ...}
+{"sellyear": "2011", "sellmonth": "12", "week": "second", ...}
+{"sellyear": "2011", "sellmonth": "12", "week": "third", ...}
+{"sellyear": "2015", "sellmonth": "12", "week": "second", ...}
+```
+ We need collect all different values of the items, to build unique combinations of the y-vector (year, mouth, week name). All different values of the y-vector defines columns of the grid.
