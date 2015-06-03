@@ -258,3 +258,71 @@ uses the following full set of pivot options
     ]
 }
 ```
+#### Usage *group* totals
+Additionally one can specify `totals`, `totalsText` and `totalHeader` inside of `yDimension` to calculate additional aggregates over the part of row data. For example one row of data can contains the information about multiple years (2011 and 2015 in the above example) and one can display additional columns with totals calculated over every of the year.
+
+Simple adding the property `totals: true` to the item of `yDimension` which corresponds to `sellyear` property produce additional totals column for every group of years. The new columns are marked yellow colors on the picture below
+
+![p5](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot5.png)
+
+To have custom header in the grouping total columns one need specify `totalHeader` property in the corresponding `yDimension` item. One don't need to use `totals: true` in the case, because jqPivot set it automatically to `true` if `totalHeader` or `totalText` are specified for the `yDimension` item.
+
+The picture below used `totalHeader: "Total in {0}"` property for `sellyear` column
+
+![p6](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot6.png)
+
+One can define close property for the `"sellmonth"` y-item too. It will increase the number of columns. If we add `totals: true` in the second (`"sellmonth"`) y-item we get the pivot grid like on the picture below. New columns are marked in orange color:
+
+![p7](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot7.png)
+
+By adding the second item in `aggregates` we double the number of columns in the grid and increase the level of grouping of headers. So we replace `totals: true` in the y-item `"sellmonth"` to `totalHeader: "Total {0}"`. The resulting grid looks like on the next picture:
+
+![p8](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot8.png)
+
+One more option `headerOnTop: true` allows to lift the headers "Totals in 2011" and "Totals in 2015" higher. The pivot
+
+![p9](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot9.png)
+
+uses the following full set of pivot options:
+```JavaScript
+{
+    footerTotals: true,
+    footerAggregator: "sum",
+    totals: true,
+    totalHeader: "Grand Total",
+    totalText: "<span style='font-style: italic'>Grand {0} {1}</span>",
+    xDimension: [
+        { dataName: "CategoryName", label: "Category Name", footerText: "Total:" }
+    ],
+    yDimension: [
+        { dataName: "sellyear",  sorttype: "integer", totalHeader: "Total in {0}", headerOnTop: true },
+        { dataName: "sellmonth", sorttype: "integer", totalHeader: "Total {0}" },
+        { dataName: "week" }
+    ],
+    aggregates: [
+        { member: "Price",    aggregator: "sum", label: "{1}" },
+        { member: "Quantity", aggregator: "sum", label: "{1}" }
+    ]
+}
+```
+One can use of cause functions as the value of `label` property of `aggregates`, `totalText` and `totalHeader` property of `yDimension` items.
+
+We consider to rearrange a little the headers of grouping totals and insert a button "+" inside. It will allows to collapse/expand the grouping totals in the same way like one can collapse/expand the rows of grouping by `xDimension`.
+#### Some additional options
+Additional options allows to customize some other behavior of jqPivot. Some options exist already in old version of jqPivot
+* `useColSpanStyle: true` (default `false`) makes headers of the first columns (from `xDimension`) be in the middle of the headers.
+* `groupSummary: true` - can be used to group rows. One can use the options in case of usage `xDimension` which contains more as one item
+* `groupSummaryPos: "header"` - the option will be used by grouping. One should add `summaryType` (for example `summaryType: "sum"`) in the items of `aggregates` to specify which kind of grouping one need to use in the summary footers/headers.
+* `frozenStaticCols: false` - setting `frozenStaticCols: true` makes the first columns (from `xDimension`) be frozen.
+
+The next group of options can customize the x- and y-indexes - the set of unique values (x vectors and y vectors) collected from the input data. New jqPivot uses binary search which have log(n) complexity for sorting. So it is not slow, but you can use `skipSortByX: true` and `skipSortByY: true` to switch off the sorting. It is recommended to do only if the input data are already sorted like you want to display. Summarize:
+* `trimByCollect: false` - switch off trimming of string from input data
+* `skipSortByX: true` - skip sorting by xDimension
+* `skipSortByY: true` - skip sorting by yDimension
+* `caseSensitive: false` - make compare of strings during sorting case sensitive
+
+The last option customize the type of data used in columns of the grid (skipping the first `xDimension` columns). By default jqGrid add `template: "number"` is no `template` or `formatter` option are specified in `aggregates` items. One can use `defaultFormatting: false` to switch off the behavior. As the result one will see empty cells instead of `0.00` on the place where no values are defined. The results will looks like on the picture below
+
+![p10](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot10.png)
+
+The small disadvantage of switching off the formatting can be the values like `674.4200000000001` instead of `674.42` because of usage floating point numbers. One can other jqGrid customization to round such values.
