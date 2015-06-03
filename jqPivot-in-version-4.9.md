@@ -222,9 +222,14 @@ totalText: function (options) {
 }
 ```
 The pivot from the following picture
+
+![p4](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot4.png)
+
 uses the following full set of pivot options
 ```JavaScript
 {
+    footerTotals: true,
+    footerAggregator: "sum",
     totals: true,
     totalHeader: "Grand Total",
     totalText: function (options) {
@@ -235,9 +240,8 @@ uses the following full set of pivot options
         return "<span style='font-style: italic'>" + options.aggregate.label + " " +
             options.aggregate.member + "</span>";
     },
-    totalAggregator: "sum",
     xDimension: [
-        { dataName: "CategoryName", label: "Category Name", totalText: "Total:" }
+        { dataName: "CategoryName", label: "Category Name", footerText: "Total:" }
     ],
     yDimension: [
         { dataName: "sellyear",  sorttype: "integer" },
