@@ -71,3 +71,14 @@ and many different unique "Category Name" values which builds x-vector:
     { "CategoryName": "none", ... },
 ]
 ```
+The following basis jqPivot options can be used
+```JavaScript
+xDimension: [
+    { dataName: "CategoryName", label: "Category Name"}
+],
+yDimension: [
+    { dataName: "sellyear", sorttype: "integer" },
+    { dataName: "sellmonth", sorttype: "number" },
+    { dataName: "week"}
+]
+```
