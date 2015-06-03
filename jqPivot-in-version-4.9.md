@@ -53,12 +53,21 @@ We will use below the following input data
 and will display the pivot
 ![pivot example1](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot0.png)
 
-The input data contains many different items of data with year, mouth and week name:
+The input data contains many different unique combinations of the y-vector (year, mouth, week name). All different values of the y-vector defines columns of the grid:
 ```JavaScript
-{"sellyear": "2011", "sellmonth": "7",  "week": "first", ...}
-{"sellyear": "2011", "sellmonth": "12", "week": "first", ...}
-{"sellyear": "2011", "sellmonth": "12", "week": "second", ...}
-{"sellyear": "2011", "sellmonth": "12", "week": "third", ...}
-{"sellyear": "2015", "sellmonth": "12", "week": "second", ...}
+[
+    {"sellyear": "2011", "sellmonth": "7",  "week": "first", ...}
+    {"sellyear": "2011", "sellmonth": "12", "week": "first", ...}
+    {"sellyear": "2011", "sellmonth": "12", "week": "second", ...}
+    {"sellyear": "2011", "sellmonth": "12", "week": "third", ...}
+    {"sellyear": "2015", "sellmonth": "12", "week": "second", ...}
+]
 ```
- We need collect all different values of the items, to build unique combinations of the y-vector (year, mouth, week name). All different values of the y-vector defines columns of the grid.
+and many different unique "Category Name" values which builds x-vector:
+```JavaScript
+[
+    { "CategoryName": "Baby", ... },
+    { "CategoryName": "Mom",  ... },
+    { "CategoryName": "none", ... },
+]
+```
