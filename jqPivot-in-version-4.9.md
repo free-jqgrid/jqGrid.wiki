@@ -287,16 +287,15 @@ uses the following full set of pivot options:
 ```JavaScript
 {
     footerTotals: true,
-    footerAggregator: "sum",
-    totals: true,
+    footerAggregator: "sum",    
     totalHeader: "Grand Total",
     totalText: "<span style='font-style: italic'>Grand {0} {1}</span>",
     xDimension: [
         { dataName: "CategoryName", label: "Category Name", footerText: "Total:" }
     ],
     yDimension: [
-        { dataName: "sellyear",  sorttype: "integer", totalHeader: "Total in {0}", headerOnTop: true },
-        { dataName: "sellmonth", sorttype: "integer", totalHeader: "Total {0}" },
+        { dataName: "sellyear",  sorttype: "integer", totals: true, totalHeader: "Total in {0}", headerOnTop: true },
+        { dataName: "sellmonth", sorttype: "integer", totals: true, totalHeader: "Total {0}" },
         { dataName: "week" }
     ],
     aggregates: [
