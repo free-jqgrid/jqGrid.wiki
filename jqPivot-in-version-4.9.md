@@ -330,10 +330,25 @@ The small disadvantage of switching off the formatting can be the values like `6
 
 The pivot option used for creating jqGrid will be saved in the `pivotOptions` parameter of jqGrid. One can access it by usage `getGridParam` exactly like all other parameters.
 
-It could be important to understand that the unique x and y indexes creating during working of jqPivot will be saved as properties of `pivotOptions` parameter: `xIndex` and `yIndex` properties.
+It could be important to understand that the unique x and y indexes creating during working of jqPivot will be saved as properties of `pivotOptions` parameter: `xIndex`, `yIndex` and `data` properties, where `data` specifies the input data (before aggregation).
 
 There are exist additionally other data which could be helpful for customization of the grid. First of all one should mention that the first columns of the grid have the names `"x0"`, `"x1"` and so on. The number of such columns corresponds the length of `xDimension` parameter of jqPivot.
 
-The next main columns of the grid will be have the names `"y0"`, `"y1"`, `"y2"`, ... if the length of `aggregates` parameter is `0` and `"y0a0"`, `"y0a1"`, `"y0a2"`, ... `"y1a0"`, `"y1a2"`, `"y1a3"`, ... `"y2a0"`, `"y2a1"`, `"y2a2"`, ... if the length of `aggregates` parameter is larger as 1. The number of `yi` corresponds to the number of unique `y` values in the input data. The `pivotOptions.yIndex.items` contains all the unique values.
+The next main columns of the grid will be have the names `"y0"`, `"y1"`, `"y2"`, ... if the length of `aggregates` parameter is `1` and `"y0a0"`, `"y0a1"`, `"y0a2"`, ... `"y1a0"`, `"y1a2"`, `"y1a3"`, ... `"y2a0"`, `"y2a1"`, `"y2a2"`, ... if the length of `aggregates` parameter is larger as 1. The number of `yi` corresponds to the number of unique `y` values in the input data. The `pivotOptions.yIndex.items` contains all the unique values.
 
 If one uses group totals (`totals: true` or `totalText` or `totalHeader` properties in `yDimensions`) then there are exist additional columns after every group. The names of such columns looks like `"y<i>t<j>a<k>"` where `<i>`, `<j>` and `<k>` are numbers and `<j>` corresponds to the number of the total group.
+
+The columns for the totals (the totals over all columns of the row calculated using the same aggregate) have the name `"t"` if the length of `aggregates` parameter is `1` and `"t0"`, `"t1"`, ``"t2"``, ... if the length of `aggregates` parameter larger as `1`.
+
+Additionally to common `xIndex`, `yIndex` and `data` properties of `pivotOptions` parameter jqPivof generates *row specific* and cell specific values and place the values inside of `pivotInfos` property of every row of data. One can access the data inside of `cellattr`, `rowattr`, custom formatter or just use `getLocalRow` for some row and examine the value of `pivotInfos` property.
+
+The `pivotInfos` object contains `x` and `ix` properties which informs about `x` vector of the row and the index of `x` vector of the row inside of the `xIndex` (`pivotOptions.xIndex.items[ix]` is equal to `pivotInfos.x`). It's the *row specific* information saved in the `pivotInfos`. Other information is *cell specific*. Inside of `cellattr`, `rowattr`, custom formatter one have access to `cm` (the item of `colModel`). So one have access to `cm.name`. To get pivot specific information associated with the cell one need use `pivotInfos[cm.name]`. The resulting object have multiple properties:
+* `colType` describes the type of the cell. `0` means the standard pivot cell. `1` means group total column and `2` - the row total.
+* iA - index inside of `aggregates` used for calculation the value of the column
+* a - the item of `aggregates`
+* rows - the array of input data used for calculation. The rows have the same `x` and `y` values
+* iRows - the indexes of items from `rows` inside of array of input data `pivotOptions.data`
+* y - `y` vector of the column. It's array of the same length like `yDimensions`
+* iY -
+* ys -
+* iYs -
