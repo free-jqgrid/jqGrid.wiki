@@ -325,3 +325,15 @@ The last option customize the type of data used in columns of the grid (skipping
 ![p10](http://www.ok-soft-gmbh.com/jqGrid/OK/jqPivot10.png)
 
 The small disadvantage of switching off the formatting can be the values like `674.4200000000001` instead of `674.42` because of usage floating point numbers. One can other jqGrid customization to round such values.
+
+#### Advanced customization inside of jqGrid created by jqPivot
+
+The pivot option used for creating jqGrid will be saved in the `pivotOptions` parameter of jqGrid. One can access it by usage `getGridParam` exactly like all other parameters.
+
+It could be important to understand that the unique x and y indexes creating during working of jqPivot will be saved as properties of `pivotOptions` parameter: `xIndex` and `yIndex` properties.
+
+There are exist additionally other data which could be helpful for customization of the grid. First of all one should mention that the first columns of the grid have the names `"x0"`, `"x1"` and so on. The number of such columns corresponds the length of `xDimension` parameter of jqPivot.
+
+The next main columns of the grid will be have the names `"y0"`, `"y1"`, `"y2"`, ... if the length of `aggregates` parameter is `0` and `"y0a0"`, `"y0a1"`, `"y0a2"`, ... `"y1a0"`, `"y1a2"`, `"y1a3"`, ... `"y2a0"`, `"y2a1"`, `"y2a2"`, ... if the length of `aggregates` parameter is larger as 1. The number of `yi` corresponds to the number of unique `y` values in the input data. The `pivotOptions.yIndex.items` contains all the unique values.
+
+If one uses group totals (`totals: true` or `totalText` or `totalHeader` properties in `yDimensions`) then there are exist additional columns after every group. The names of such columns looks like `"y<i>t<j>a<k>"` where `<i>`, `<j>` and `<k>` are numbers and `<j>` corresponds to the number of the total group.
