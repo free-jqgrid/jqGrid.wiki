@@ -342,13 +342,38 @@ The columns for the totals (the totals over all columns of the row calculated us
 
 Additionally to common `xIndex`, `yIndex` and `data` properties of `pivotOptions` parameter jqPivof generates *row specific* and cell specific values and place the values inside of `pivotInfos` property of every row of data. One can access the data inside of `cellattr`, `rowattr`, custom formatter or just use `getLocalRow` for some row and examine the value of `pivotInfos` property.
 
-The `pivotInfos` object contains `x` and `ix` properties which informs about `x` vector of the row and the index of `x` vector of the row inside of the `xIndex` (`pivotOptions.xIndex.items[ix]` is equal to `pivotInfos.x`). It's the *row specific* information saved in the `pivotInfos`. Other information is *cell specific*. Inside of `cellattr`, `rowattr`, custom formatter one have access to `cm` (the item of `colModel`). So one have access to `cm.name`. To get pivot specific information associated with the cell one need use `pivotInfos[cm.name]`. The resulting object have multiple properties:
+The `pivotInfos` object contains `x` and `iX` properties which informs about `x` vector of the row and the index of `x` vector of the row inside of the `xIndex` (`pivotOptions.xIndex.items[iX]` is equal to `pivotInfos.x`). It's the *row specific* information saved in the `pivotInfos`. Other information is *cell specific*. Inside of `cellattr`, `rowattr`, custom formatter one have access to `cm` (the item of `colModel`). So one have access to `cm.name`. To get pivot specific information associated with the cell one need use `pivotInfos[cm.name]`. The resulting object have multiple properties:
 * `colType` describes the type of the cell. `0` means the standard pivot cell. `1` means group total column and `2` - the row total.
-* iA - index inside of `aggregates` used for calculation the value of the column
-* a - the item of `aggregates`
-* rows - the array of input data used for calculation. The rows have the same `x` and `y` values
-* iRows - the indexes of items from `rows` inside of array of input data `pivotOptions.data`
-* y - `y` vector of the column. It's array of the same length like `yDimensions`
-* iY -
-* ys -
-* iYs -
+* `iA` - index inside of `aggregates` used for calculation the value of the column
+* `a` - the item of `aggregates`
+* `rows` - the array of input data used for calculation. The rows have the same `x` and `y` values
+* `iRows` - the indexes of items from `rows` inside of array of input data `pivotOptions.data`
+* `y` - `y` vector of the column. It's array of the same length like `yDimensions`. **The property will be filled only for the standard cells (`colType === 0`).**
+* `iY` - index inside of `yIndex` (`pivotOptions.yIndex.items[iY]`). **The property will be filled only for the standard cells (`colType === 0`).**
+* `level` - it informs about the level of group (0-bases index in `yDimension` array) used in total. 0 - means the top level which corresponds the first element of `yDimension` array. **The property will be filled only for the standard cells (`colType === 1`).**
+* `ys` - array of `y` vector of the column. **The property will be filled only for the standard cells (`colType !== 0`).** (for totals and group total)
+* `iYs` - array of indexes of `y` vectors inside of `yIndex` (`pivotOptions.yIndex.items[iYs[i]]` is `ys[i]`). **The property will be filled only for the standard cells (`colType !== 0`).** (for totals and group total)
+
+The example below shows how one can use `pivotOptions` and `pivotInfos` inside of `cellattr`:
+```JavaScript
+cellattr: function(rowId, cellValue, rawObject, cm, rdata) {
+    var gridPivotInfos = $(this).jqGrid("getGridParam", "pivotOptions"),
+        pivotInputData = gridPivotInfos.data,
+        yIndex = gridPivotInfos.yIndex,
+        xIndex = gridPivotInfos.xIndex,
+        rowPivotInfos = rdata != null ? rdata.pivotInfos : null,
+        x = rowPivotInfos != null ? rowPivotInfos.x : null, // the same as xIndex[rowPivotInfos.iX]
+        cellPivotInfos = rowPivotInfos != null ? rowPivotInfos[cm.name] : null, // rowPivotInfos is undefined cuttenly for columns with total or group totals
+        y = cellPivotInfos != null ? cellPivotInfos.y : null,
+        a = cellPivotInfos != null ? cellPivotInfos.a : null, // gridPivotInfos.aggregates[cellPivotInfos.ia]
+        iRows = cellPivotInfos != null ? cellPivotInfos.iRows : null, // indexs of pivotInputData used in cell value
+        rows = cellPivotInfos != null ? cellPivotInfos.rows : null; // array of items of pivotInputData used in cell value
+
+    // The callback cellattr will be called to build grouping summary row too
+    // One have rowId===undefined, rawObject===undefined, rdata===undefined in the case
+    var inputData = rdata != null ? rdata[cm.name] : cellValue;
+    if ((x != null && x[0] === "Baby") && (y != null && y[0] === "2011") && parseFloat(inputData) < 200) {
+        return ' class="ui-state-error"';
+    }
+}
+```
