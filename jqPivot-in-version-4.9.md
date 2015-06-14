@@ -319,6 +319,8 @@ The next group of options can customize the x- and y-indexes - the set of unique
 * `skipSortByX: true` - skip sorting by xDimension
 * `skipSortByY: true` - skip sorting by yDimension
 * `caseSensitive: false` - make compare of strings during sorting case sensitive
+* `compareVectorsByX` - callback function which allows to implement custom sorting by the whole x vector. See later for the detail description and the demo example.
+* `compareVectorsByY` - callback function which allows to implement custom sorting by the whole y vector. See later for the detail description and the demo example.
 
 The last option customize the type of data used in columns of the grid (skipping the first `xDimension` columns). By default jqGrid add `template: "number"` is no `template` or `formatter` option are specified in `aggregates` items. One can use `defaultFormatting: false` to switch off the behavior. As the result one will see empty cells instead of `0.00` on the place where no values are defined. The results will looks like on the picture below
 
@@ -377,3 +379,7 @@ cellattr: function(rowId, cellValue, rawObject, cm, rdata) {
     }
 }
 ```
+#### Custom sorting by the whole x or y vector
+The options `compareVectorsByX` and `compareVectorsByY` allows to specify callback function which will be used for custom sorting by the whole x or y vector.
+
+The default implementation of sorting by the vector can be found [here](https://github.com/free-jqgrid/jqGrid/blob/v4.9.0-rc1/js/grid.pivot.js#L165-L180). It's `compareVectorsEx` method of `ArrayOfFieldsets`. It's important to understand that the function will be used for **two** purpose: 1) compare the vectors 2) finding the index of the vectors where there are differences in the compared vectors. So the method `compareVectorsEx` returns **object** with two properties: `index` and `result`. The property `result` is well known value -1, which means that the first vector is less then the second one, 0, means the vectors are equal to, 1, which means that the first vector is greater then the second one. The property `index` returns 0-based index of the element of the compared vectors where the vectors are different.
