@@ -4,31 +4,31 @@ In addition to simple column types this plugin supports odata ComplexTypes as we
 Both data and metadata can be provided as `json` or `atom+xml`.
 <br/>Atom+xml data can be received in 2 formats (see `useXmlSerializer`):
 ````XML
-    <ArrayOfClientModel>
-      <ClientModel>
-        ...
-      </ClientModel>
-    </ArrayOfClientModel>
+<ArrayOfClientModel>
+  <ClientModel>
+    ...
+  </ClientModel>
+</ArrayOfClientModel>
 ````
 ````XML
-    <feed>
-      <entry>
-        <link>...</link>
-        <content>
-           <properties>...</<properties>
-        </content>
-      </entry>
-    </feed>
+<feed>
+  <entry>
+    <link>...</link>
+    <content>
+       <properties>...</<properties>
+    </content>
+  </entry>
+</feed>
 ````
 When data is provided in `json` format the jqgrid parameters like records, page, total, userdata can be obtained via odata annotations. Annotation object name is defined in `annotationName: "@jqgrid.GridModelAnnotate"`
 ## Function odataGenColModel                        
-````JavaScript
-    $("#grid").jqGrid({
-      beforeInitGrid: function () {
-        $("#grid").jqGrid('odataGenColModel', {...});
-      }
-    });
-````
+```JavaScript
+$("#grid").jqGrid({
+  beforeInitGrid: function () {
+    $("#grid").jqGrid('odataGenColModel', {...});
+  }
+});
+```
 This function generates jqgrid style columns by requesting odata $metadata. It is called by `odataInit` when `gencolumns: true`.    
 ### Arguments:
            metadatatype: 'xml'             - ajax dataType, can be json, jsonp or xml(atom)
@@ -45,13 +45,13 @@ This function generates jqgrid style columns by requesting odata $metadata. It i
            jqGridODataParseMetadata        - the same as parsemetadatafunc
            jqGridODataParseColumns         - the same as parsecolfunc
 # Function odataInit                               
-````JavaScript
-    $("#grid").jqGrid({
-      beforeInitGrid: function () {
-        $("#grid").jqGrid('odataInit', {...});
-      }
-    });
-````
+```JavaScript
+$("#grid").jqGrid({
+  beforeInitGrid: function () {
+    $("#grid").jqGrid('odataInit', {...});
+  }
+});
+```
 This is the main plugin entry point function. It should be called before the `colModel` is initialized.
 When columns are defined manually it can be called from events `beforeInitGrid` or `onInitGrid`.
 When columns are created automatically it can be called from event `beforeInitGrid` only.
@@ -86,76 +86,76 @@ When columns are created automatically it can be called from event `beforeInitGr
          odataNavigationProperty           - column template for odata Navigation property.
 ## Examples 
 ### For http://www.odata.org/odata-services
-````JavaScript
-    $("#grid").jqGrid({
-        ...,
-        beforeInitGrid: function () {
-            $(this).jqGrid('odataInit', {
-               annotations: false,
-               metadatatype: 'xml',
-               datatype: 'jsonp',
-               version: 4,
-               gencolumns: true,
-               expandable: 'json',
-               entityType: 'Product',
-               odataurl: "http://services.odata.org/V4/OData/OData.svc/Products",
-               metadataurl: 'http://services.odata.org/V4/OData/OData.svc/$metadata',
-               errorfunc: function (jqXHR, parsedError) {
-                   jqXHR = jqXHR.xhr || jqXHR;
-                   jqXHR = jqXHR.xhr || jqXHR;
-                   parsedError = $('#errdialog').html() + parsedError;
-                   $('#errdialog').html(parsedError).dialog('open');
-              });
-        }
-    });
-````
+```JavaScript
+$("#grid").jqGrid({
+    ...,
+    beforeInitGrid: function () {
+        $(this).jqGrid('odataInit', {
+           annotations: false,
+           metadatatype: 'xml',
+           datatype: 'jsonp',
+           version: 4,
+           gencolumns: true,
+           expandable: 'json',
+           entityType: 'Product',
+           odataurl: "http://services.odata.org/V4/OData/OData.svc/Products",
+           metadataurl: 'http://services.odata.org/V4/OData/OData.svc/$metadata',
+           errorfunc: function (jqXHR, parsedError) {
+               jqXHR = jqXHR.xhr || jqXHR;
+               parsedError = $('#errdialog').html() + parsedError;
+               $('#errdialog').html(parsedError).dialog('open');
+          });
+    }
+});
+```
 ### For https://github.com/mirik123/jqGridSamples
-````JavaScript
-    $("#grid").jqGrid({
-        colModel: colModelDefinition,
-        ...,
-        // when columns are defined manually (gencolumns=false) the odataInit call can be also put in onInitGrid event.
-        beforeInitGrid: function () {
-            $(this).jqGrid('odataInit', {
-                version: 3,
-                gencolumns: false,
-                odataurl: 'http://localhost:56216/odata/ODClient'
-            });
-        }
-    });
- ````
-````JavaScript
-    $("#grid").jqGrid({
-        colModel: colModelDefinition,
-        ...,
-        beforeInitGrid: function () {
-            $(this).jqGrid('odataInit', {
-                version: 4,
-                datatype: 'json',
-                annotations: true,
-                gencolumns: true,
-                entityType: 'ClientModel',
-                odataurl: 'http://localhost:56216/odata/ODClient',
-                metadataurl: 'http://localhost:56216/odata/$metadata'
-            });
-        }
-    });
-````
-````JavaScript
-    $("#grid").jqGrid({
-        colModel: colModelDefinition,
-        ...,
-            beforeInitGrid: function () {
-            $(this).jqGrid('odataInit', {
-                version: 4,
-                datatype: 'xml',
-                annotations: false,
-                gencolumns: true,
-                useXmlSerializer: false,
-                entityType: 'ClientModel',
-                odataurl: 'http://localhost:56216/odata/ODClient',
-                metadataurl: 'http://localhost:56216/odata/$metadata'
-            });
-        }
-    });
-````
+```JavaScript
+$("#grid").jqGrid({
+    colModel: colModelDefinition,
+    ...,
+    // when columns are defined manually (gencolumns=false) the odataInit call
+    // can be also put in onInitGrid event.
+    beforeInitGrid: function () {
+        $(this).jqGrid('odataInit', {
+            version: 3,
+            gencolumns: false,
+            odataurl: 'http://localhost:56216/odata/ODClient'
+        });
+    }
+});
+```
+```JavaScript
+$("#grid").jqGrid({
+    colModel: colModelDefinition,
+    ...,
+    beforeInitGrid: function () {
+        $(this).jqGrid('odataInit', {
+            version: 4,
+            datatype: 'json',
+            annotations: true,
+            gencolumns: true,
+            entityType: 'ClientModel',
+            odataurl: 'http://localhost:56216/odata/ODClient',
+            metadataurl: 'http://localhost:56216/odata/$metadata'
+        });
+    }
+});
+```
+```JavaScript
+$("#grid").jqGrid({
+    colModel: colModelDefinition,
+    ...,
+    beforeInitGrid: function () {
+        $(this).jqGrid('odataInit', {
+            version: 4,
+            datatype: 'xml',
+            annotations: false,
+            gencolumns: true,
+            useXmlSerializer: false,
+            entityType: 'ClientModel',
+            odataurl: 'http://localhost:56216/odata/ODClient',
+            metadataurl: 'http://localhost:56216/odata/$metadata'
+        });
+    }
+});
+```
