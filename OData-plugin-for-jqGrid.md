@@ -25,7 +25,7 @@ When data is provided in `json` format the jqGrid parameters like `records`, `pa
 ```JavaScript
 $("#grid").jqGrid({
   beforeInitGrid: function () {
-    $("#grid").jqGrid('odataGenColModel', {...});
+    $(this).jqGrid('odataGenColModel', {...});
   }
 });
 ```
@@ -51,7 +51,7 @@ jqGridODataParseColumns | the same as `parsecolfunc`
 ```JavaScript
 $("#grid").jqGrid({
   beforeInitGrid: function () {
-    $("#grid").jqGrid('odataInit', {...});
+    $(this).jqGrid('odataInit', {...});
   }
 });
 ```
