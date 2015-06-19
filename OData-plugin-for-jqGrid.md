@@ -2,7 +2,8 @@ This plugin queries odata $metadata service and automatically generates jqGrid c
 It is the easiest way for implementing tables with basic CRUD operations, almost no code is required.
 In addition to simple column types this plugin supports odata ComplexTypes as well as odata NavigationProperties.
 Both data and metadata can be provided as `json` or `atom+xml`.
-<br/>Atom+xml data can be received in 2 formats (see `useXmlSerializer`):
+
+Atom+xml data can be received in 2 formats (see `useXmlSerializer`):
 ```XML
 <ArrayOfClientModel>
   <ClientModel>
@@ -33,15 +34,15 @@ This function generates jqGrid style columns by requesting odata $metadata. It i
 ### Arguments:
 Name: default value | Description
 --------------------|------------
-**metadatatype**: **'xml'** | ajax `dataType`, can be `'json'`, `'jsonp'` or `'xml'`(atom)
-**async**: **false** | set ajax sync/async for $metadata request (when calling from `odataInit` only `async=false` is supported)
-**entityType**: **null** | required field, odata entityType name
-**expandable**: (**link** \| **json** \| **subgrid***) | the expansion type for ComplexTypes and NavigationProperties, for details see "odata colModel parameters".
-**metadataurl**: (**odataurl** \|\| **p.url**) **+ '/$metadata'** | set ajax url for `$metadata` request
-**successfunc**: **null** | odataGenColModel callback to see when metadata request is over and jqGrid can be refreshed
-**parsecolfunc**: **null** | event for converting parsed metadata data array in form of `{name,type,nullable,iskey}` to the jqGrid `colModel` array
-**parsemetadatafunc**: **null** | event for converting unparsed metadata data (xml or json) to the jqGrid `colModel` array
-**errorfunc**: **null** | error callback
+metadatatype: 'xml' | ajax `dataType`, can be `'json'`, `'jsonp'` or `'xml'`(atom)
+async: false | set ajax sync/async for $metadata request (when calling from `odataInit` only `async=false` is supported)
+entityType: null | required field, odata entityType name
+expandable: (link \| json \| subgrid*) | the expansion type for ComplexTypes and NavigationProperties, for details see "odata colModel parameters".
+metadataurl: (odataurl \|\| p.url) + '/$metadata' | set ajax url for `$metadata` request
+successfunc: null | odataGenColModel callback to see when metadata request is over and jqGrid can be refreshed
+parsecolfunc: null | event for converting parsed metadata data array in form of `{name,type,nullable,iskey}` to the jqGrid `colModel` array
+parsemetadatafunc: null | event for converting unparsed metadata data (xml or json) to the jqGrid `colModel` array
+errorfunc: null | error callback
 ### Events:
 Event name | Description
 --------------------|------------
@@ -62,35 +63,30 @@ When columns are created automatically it can be called from event `beforeInitGr
 ### Arguments:
 Name: default value | Description
 --------------------|------------
-**gencolumns**: **false** | automatically generate columns from odata $metadata (calls odataGenColModel)
-**odataurl**: p.url | required field, main odata url
-**datatype**: 'json' | ajax dataType, can be json, jsonp or xml(atom)
-**entityType**: null | required field, odata entityType name
-**annotations**: false | use odata annotations for getting jqgrid parameters: page,records,count,total
-**annotationName**: "@jqgrid.GridModelAnnotate" | odata annotations class and namespace
-**useXmlSerializer**: true | use XmlSerializer as default serializer for XML data
-**version** | odata version (3/4), used to set $count=true or $inlinecount=allpages
-**errorfunc**: **null** | error callback
-**metadatatype**: **datatype** \|\| **'xml'** | when gencolumns=true, alternative ajax dataType for $metadata request
-**odataverbs**: { | http verbs for odata and their corresponding actions in jqgrid (this feature requires thorough testing)
-    **inlineEditingAdd**: **'POST'**, | 
-    **inlineEditingEdit**: **'PATCH'**, |
-    **formEditingAdd**: **'POST'**, |
-    **formEditingEdit**: **'PUT'** |
-} |
-### odata `colModel` parameters
-    odataunformat: function (searchField, searchString, searchOper) - works analogous to xmlmap/jsonmap,
-                              for example the function body can be: { return searchString !== '-1' ? 'cltype/Id' : null; }
-    odataexpand: (link|json|subgrid*) - defines data expansion types for complex and navigation properties,
-                              it works only with custom formatters specified in odata cmTemplates.
-    link - the link to the property is displayed
-    json - the property data is displayed in a json string form
-    subgrid - jquery subgrid is opened when clicking on a link inside column (this feature is not available yet).
+gencolumns: false | automatically generate columns from odata $metadata (calls odataGenColModel)
+odataurl: p.url | required field, main odata url
+datatype: 'json' | ajax dataType, can be json, jsonp or xml(atom)
+entityType: null | required field, odata entityType name
+annotations: false | use odata annotations for getting jqgrid parameters: page,records,count,total
+annotationName: "@jqgrid.GridModelAnnotate" | odata annotations class and namespace
+useXmlSerializer: true | use XmlSerializer as default serializer for XML data
+version | odata version (3/4), used to set $count=true or $inlinecount=allpages
+errorfunc: null | error callback
+metadatatype: datatype \|\| 'xml' | when gencolumns=true, alternative ajax dataType for $metadata request
+odataverbs: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;inlineEditingAdd: 'POST',<br/>&nbsp;&nbsp;&nbsp;&nbsp;inlineEditingEdit: 'PATCH',<br/>&nbsp;&nbsp;&nbsp;&nbsp;formEditingAdd: 'POST',<br/>&nbsp;&nbsp;&nbsp;&nbsp;formEditingEdit: 'PUT'<br/>} | http verbs for odata and their corresponding actions in jqgrid (this feature requires thorough testing)
+### odata `colModel` properties
+Name | Description
+--------------------|------------
+odataunformat: function (searchField, searchString, searchOper) | works analogous to xmlmap/jsonmap, for example the function body can be: `{ return searchString !== '-1' ? 'cltype/Id' : null; }`
+odataexpand: (link|json|subgrid*) | defines data expansion types for complex and navigation properties, it works only with custom formatters specified in odata `cmTemplates`.
+link | the link to the property is displayed
+json | the property data is displayed in a json string form
+subgrid | jQuery subgrid is opened when clicking on a link inside column (this feature is not available yet).
 ### odata column templates (`cmTemplate`)
 Name | Description
 --------------------|------------
-**odataComplexType** | column template for odata Complex type.
-**odataNavigationProperty** | column template for odata Navigation property.
+odataComplexType | column template for odata Complex type.
+odataNavigationProperty | column template for odata Navigation property.
 ## Examples 
 ### For http://www.odata.org/odata-services
 ```JavaScript
