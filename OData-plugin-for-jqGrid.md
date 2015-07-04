@@ -81,23 +81,24 @@ Name | Description
 --------------------|------------
 odataComplexType | column template for odata Complex type.
 odataNavigationProperty | column template for odata Navigation property.
-#Plugin allows setting custom cmTemplates for any odata type
-```
-   $.jgrid.cmTemplate["Edm.GeographyPoint"] = {
-       editable: false,
-       formatter: function(cellvalue, options, rowObject) {
-           if (!cellvalue && this.p.datatype === 'xml') {
-               var xmlvalue = $(rowObject).filter(function() {
-                   return this.localName.toLowerCase() === options.colModel.name.toLowerCase();
-               });
-               cellvalue = $.jgrid.odataHelper.convertXmlToJson(xmlvalue[0]);
-           }
-           if(cellvalue.crs && cellvalue.coordinates) {
-              return '<div>{0}</div><div>[{1},{2}]</div>'.format(cellvalue.crs.properties.name, cellvalue.coordinates[0], cellvalue.coordinates[1]);
-           }
-           return '<div>{0}</div>'.format(cellvalue);
-       }
-   };
+#Custom cmTemplates
+Plugin allows setting custom cmTemplates for any odata type
+```JavaScript
+$.jgrid.cmTemplate["Edm.GeographyPoint"] = {
+    editable: false,
+    formatter: function(cellvalue, options, rowObject) {
+        if (!cellvalue && this.p.datatype === 'xml') {
+            var xmlvalue = $(rowObject).filter(function() {
+                return this.localName.toLowerCase() === options.colModel.name.toLowerCase();
+            });
+            cellvalue = $.jgrid.odataHelper.convertXmlToJson(xmlvalue[0]);
+        }
+        if(cellvalue.crs && cellvalue.coordinates) {
+           return '<div>{0}</div><div>[{1},{2}]</div>'.format(cellvalue.crs.properties.name, cellvalue.coordinates[0], cellvalue.coordinates[1]);
+        }
+        return '<div>{0}</div>'.format(cellvalue);
+    }
+};
 ```
 ## Examples 
 ### For http://www.odata.org/odata-services
