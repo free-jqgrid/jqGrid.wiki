@@ -1,16 +1,7 @@
 This plugin queries odata $metadata service and automatically generates jqGrid columns.
 It is the easiest way for implementing tables with basic CRUD operations, almost no code is required.
 In addition to simple column types this plugin supports odata ComplexTypes as well as odata NavigationProperties.
-Both data and metadata can be provided as `json` or `atom+xml`.
-
-Atom+xml data can be received in 2 formats (see `useXmlSerializer`):
-```XML
-<ArrayOfClientModel>
-  <ClientModel>
-    ...
-  </ClientModel>
-</ArrayOfClientModel>
-```
+Both data and metadata can be provided as `json` or `atom+xml`. Atom+xml data can be received in this format:
 ```XML
 <feed>
   <entry>
@@ -36,7 +27,7 @@ Name: default value | Description
 --------------------|------------
 metadatatype: 'xml' | ajax `dataType`, can be `'json'`, `'jsonp'` or `'xml'`(atom)
 async: false | set ajax sync/async for $metadata request (when calling from `odataInit` only `async=false` is supported)
-entityType: null | required field, odata entityType name
+entitySet: null | required field, the name of the odata EntitySet
 expandable: (link \| json \| subgrid*) | the expansion type for ComplexTypes and NavigationProperties, for details see "odata colModel parameters".
 metadataurl: (odataurl \|\| p.url) + '/$metadata' | set ajax url for `$metadata` request
 successfunc: null | odataGenColModel callback to see when metadata request is over and jqGrid can be refreshed
@@ -48,7 +39,7 @@ Event name | Description
 --------------------|------------
 jqGridODataParseMetadata | the same as `parsemetadatafunc`
 jqGridODataParseColumns | the same as `parsecolfunc`
-# Function `odataInit`
+# Function odataInit
 ```JavaScript
 $("#grid").jqGrid({
   beforeInitGrid: function () {
@@ -69,24 +60,45 @@ datatype: 'json' | ajax dataType, can be json, jsonp or xml(atom)
 entityType: null | required field, odata entityType name
 annotations: false | use odata annotations for getting jqgrid parameters: page,records,count,total
 annotationName: "@jqgrid.GridModelAnnotate" | odata annotations class and namespace
-useXmlSerializer: true | use XmlSerializer as default serializer for XML data
 version | odata version (3/4), used to set $count=true or $inlinecount=allpages
 errorfunc: null | error callback
 metadatatype: datatype \|\| 'xml' | when gencolumns=true, alternative ajax dataType for $metadata request
 odataverbs: {<br/>&nbsp;&nbsp;&nbsp;&nbsp;inlineEditingAdd: 'POST',<br/>&nbsp;&nbsp;&nbsp;&nbsp;inlineEditingEdit: 'PATCH',<br/>&nbsp;&nbsp;&nbsp;&nbsp;formEditingAdd: 'POST',<br/>&nbsp;&nbsp;&nbsp;&nbsp;formEditingEdit: 'PUT'<br/>} | http verbs for odata and their corresponding actions in jqgrid (this feature requires thorough testing)
-### odata `colModel` properties
+### odata colModel properties
 Name | Description
 --------------------|------------
-odataunformat: function (searchField, searchString, searchOper) | works analogous to xmlmap/jsonmap, for example the function body can be: `{ return searchString !== '-1' ? 'cltype/Id' : null; }`
-odataexpand: (link|json|subgrid*) | defines data expansion types for complex and navigation properties, it works only with custom formatters specified in odata `cmTemplates`.
+isnavigation | the column type is a `NavigationProperty` that points to another entity
+iscomplex | the column type is a `ComplexType`
+iscollection | the column is a `Collection` of entities that can be opened in a new subgrid
+nosearch | when true, this column is excluded from odata search
+unformat: function (searchField, searchString, searchOper) | works analogous to xmlmap/jsonmap, for example the function body can be: `{ return searchString !== '-1' ? 'cltype/Id' : null; }`
+expand: (link|json|subgrid*) | defines data expansion types for complex and navigation properties, it works only with custom formatters specified in odata `cmTemplates`.
 link | the link to the property is displayed
 json | the property data is displayed in a json string form
-subgrid | jQuery subgrid is opened when clicking on a link inside column (this feature is not available yet).
-### odata column templates (`cmTemplate`)
+subgrid | the subgrid is opened when clicking on a link inside column (this feature is not available yet).
+### odata column templates (cmTemplate)
 Name | Description
 --------------------|------------
 odataComplexType | column template for odata Complex type.
 odataNavigationProperty | column template for odata Navigation property.
+#Plugin allows setting custom cmTemplates for any odata type
+```
+   $.jgrid.cmTemplate["Edm.GeographyPoint"] = {
+       editable: false,
+       formatter: function(cellvalue, options, rowObject) {
+           if (!cellvalue && this.p.datatype === 'xml') {
+               var xmlvalue = $(rowObject).filter(function() {
+                   return this.localName.toLowerCase() === options.colModel.name.toLowerCase();
+               });
+               cellvalue = $.jgrid.odataHelper.convertXmlToJson(xmlvalue[0]);
+           }
+           if(cellvalue.crs && cellvalue.coordinates) {
+              return '<div>{0}</div><div>[{1},{2}]</div>'.format(cellvalue.crs.properties.name, cellvalue.coordinates[0], cellvalue.coordinates[1]);
+           }
+           return '<div>{0}</div>'.format(cellvalue);
+       }
+   };
+```
 ## Examples 
 ### For http://www.odata.org/odata-services
 ```JavaScript
@@ -100,7 +112,7 @@ $("#grid").jqGrid({
            version: 4,
            gencolumns: true,
            expandable: 'json',
-           entityType: 'Product',
+           entitySet: 'Products',
            odataurl: "http://services.odata.org/V4/OData/OData.svc/Products",
            metadataurl: 'http://services.odata.org/V4/OData/OData.svc/$metadata',
            errorfunc: function (jqXHR, parsedError) {
@@ -137,7 +149,7 @@ $("#grid").jqGrid({
             datatype: 'json',
             annotations: true,
             gencolumns: true,
-            entityType: 'ClientModel',
+            entitySet: 'ODClient',
             odataurl: 'http://localhost:56216/odata/ODClient',
             metadataurl: 'http://localhost:56216/odata/$metadata'
         });
@@ -154,8 +166,7 @@ $("#grid").jqGrid({
             datatype: 'xml',
             annotations: false,
             gencolumns: true,
-            useXmlSerializer: false,
-            entityType: 'ClientModel',
+            entitySet: 'ODClient',
             odataurl: 'http://localhost:56216/odata/ODClient',
             metadataurl: 'http://localhost:56216/odata/$metadata'
         });
