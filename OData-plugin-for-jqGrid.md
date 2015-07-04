@@ -15,8 +15,8 @@ Both data and metadata can be provided as `json` or `atom+xml`. Atom+xml data ca
 When data is provided in `json` format the jqGrid parameters like `records`, `page`, `total`, `userdata` can be obtained via odata annotations. Annotation object name is defined in `annotationName: "@jqgrid.GridModelAnnotate"`
 #Function parseMetadata                           
 `$.jgrid.odataHelper.parseMetadata(rawdata, dataType)`<br/>
-This is generic function, it can be used in external packages too, not only in jqGrid. <br/>
-It parses $metadata ajax response in xml/json format to plain javascript object.
+This is a generic function, it can be used in external packages too, not only in jqGrid. <br/>
+It parses $metadata ajax response in xml/json format to the plain javascript object.
 # Function odataGenColModel
 ```JavaScript
 $("#grid").jqGrid({
@@ -126,6 +126,33 @@ $("#grid").jqGrid({
                $('#errdialog').html(parsedError).dialog('open');
           });
     }
+});
+```
+```JavaScript
+$.ajax({
+      url: 'http://services.odata.org/V4/OData/OData.svc/$metadata',
+      dataType: xml,
+      type: 'GET'
+}).done(function(data, st, xhr) {
+      if(xhr.dataType === 'json') {
+          data = $.jgrid.odataHelper.resolveJsonReferences(data);
+      }
+      data = $.jgrid.odataHelper.parseMetadata(data, xhr.dataType);
+      var colModel = $(this).jqGrid('parseColumns', data['Product'], 'link');
+      $("#grid").jqGrid({
+        colModel: colModel,
+        ...,
+        beforeInitGrid: function () {
+            $(this).jqGrid('odataInit', {
+               annotations: false,
+               datatype: 'json',
+               version: 4,
+               gencolumns: false,
+               entitySet: 'Products',
+               odataurl: "http://services.odata.org/V4/OData/OData.svc/Products"
+            });
+         }
+     });
 });
 ```
 ### For https://github.com/mirik123/jqGridSamples
