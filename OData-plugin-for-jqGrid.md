@@ -1,6 +1,9 @@
 This plugin queries odata $metadata service and automatically generates jqGrid columns.
 It is the easiest way for implementing tables with basic CRUD operations, almost no code is required.
 In addition to simple column types this plugin supports odata ComplexTypes as well as odata NavigationProperties.
+
+**This plugin supports only the basic set of odata features. If you tried to run some query and it doesn't work, please open an issue and we will be happy to help you.**
+
 Both data and metadata can be provided as `json` or `atom+xml`. Atom+xml data can be received in this format:
 ```XML
 <feed>
@@ -75,7 +78,7 @@ isnavigation | the column type is a `NavigationProperty` that points to another 
 iscomplex | the column type is a `ComplexType`
 iscollection | the column is a `Collection` of entities that can be opened in a new subgrid
 nosearch | when true, this column is excluded from odata search
-unformat: function (searchField, searchString, searchOper) | works analogous to xmlmap/jsonmap, for example the function body can be: `{ return searchString !== '-1' ? 'cltype/Id' : null; }`
+unformat: function (searchField, searchString, searchOper) | works analogous to xmlmap/jsonmap, for example the function body can be:<br/> `function (searchField, searchString, searchOper) { return searchString !== '-1' ? 'cltype/Id' : null; }`
 expand: (link|json|subgrid*) | defines data expansion types for complex and navigation properties, it works only with custom formatters specified in odata `cmTemplates`.
 link | the link to the property is displayed
 json | the property data is displayed in a json string form
@@ -98,9 +101,9 @@ $.jgrid.cmTemplate["Edm.GeographyPoint"] = {
             cellvalue = $.jgrid.odataHelper.convertXmlToJson(xmlvalue[0]);
         }
         if(cellvalue.crs && cellvalue.coordinates) {
-           return '<div>{0}</div><div>[{1},{2}]</div>'.format(cellvalue.crs.properties.name, cellvalue.coordinates[0], cellvalue.coordinates[1]);
+           return $.jgrid.format('<div>{0}</div><div>[{1},{2}]</div>', cellvalue.crs.properties.name, cellvalue.coordinates[0], cellvalue.coordinates[1]);
         }
-        return '<div>{0}</div>'.format(cellvalue);
+        return $.jgrid.format('<div>{0}</div>', cellvalue);
     }
 };
 ```
