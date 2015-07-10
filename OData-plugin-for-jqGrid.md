@@ -18,7 +18,7 @@ Both data and metadata can be provided as `json` or `atom+xml`. Atom+xml data ca
 When data is provided in `json` format the jqGrid parameters like `records`, `page`, `total`, `userdata` can be obtained via odata annotations. Annotation object name is defined in `annotationName: "@jqgrid.GridModelAnnotate"`
 #Function parseMetadata                           
 `$.jgrid.odataHelper.parseMetadata(rawdata, dataType)`<br/>
-This is a generic function, it can be used in external packages too, not only in jqGrid. <br/>
+This is a generic function analogous to the .NET `EdmxReader.Parse`, it can be used in external packages too, not only in jqGrid. <br/>
 It parses $metadata ajax response in xml/json format to the plain javascript object.
 # Function odataGenColModel
 ```JavaScript
