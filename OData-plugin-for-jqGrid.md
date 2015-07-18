@@ -137,10 +137,11 @@ $.ajax({
       dataType: xml,
       type: 'GET'
 }).done(function(data, st, xhr) {
-      if(xhr.dataType === 'json') {
+      var dataType = xhr.getResponseHeader('Content-Type').indexOf('json') >= 0 ? 'json' : 'xml';
+      if(dataType === 'json') {
           data = $.jgrid.odataHelper.resolveJsonReferences(data);
       }
-      data = $.jgrid.odataHelper.parseMetadata(data, xhr.dataType);
+      data = $.jgrid.odataHelper.parseMetadata(data, dataType);
       var colModel = $(this).jqGrid('parseColumns', data['Product'], 'link');
       $("#grid").jqGrid({
         colModel: colModel,
@@ -156,55 +157,5 @@ $.ajax({
             });
          }
      });
-});
-```
-### For https://github.com/mirik123/jqGridSamples
-```JavaScript
-$("#grid").jqGrid({
-    colModel: colModelDefinition,
-    ...,
-    // when columns are defined manually (gencolumns=false) the odataInit call
-    // can be also put in onInitGrid event.
-    beforeInitGrid: function () {
-        $(this).jqGrid('odataInit', {
-            version: 3,
-            gencolumns: false,
-            odataurl: 'http://localhost:56216/odata/ODClient'
-        });
-    }
-});
-```
-```JavaScript
-$("#grid").jqGrid({
-    colModel: colModelDefinition,
-    ...,
-    beforeInitGrid: function () {
-        $(this).jqGrid('odataInit', {
-            version: 4,
-            datatype: 'json',
-            annotations: true,
-            gencolumns: true,
-            entitySet: 'ODClient',
-            odataurl: 'http://localhost:56216/odata/ODClient',
-            metadataurl: 'http://localhost:56216/odata/$metadata'
-        });
-    }
-});
-```
-```JavaScript
-$("#grid").jqGrid({
-    colModel: colModelDefinition,
-    ...,
-    beforeInitGrid: function () {
-        $(this).jqGrid('odataInit', {
-            version: 4,
-            datatype: 'xml',
-            annotations: false,
-            gencolumns: true,
-            entitySet: 'ODClient',
-            odataurl: 'http://localhost:56216/odata/ODClient',
-            metadataurl: 'http://localhost:56216/odata/$metadata'
-        });
-    }
 });
 ```
