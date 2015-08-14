@@ -62,7 +62,7 @@ $("#grid").jqGrid({
     ondblClickRow: function (rowid) {
         $(this).jqGrid("editGridRow", rowid, myFormEditOpt);
     }
-}).jqGrid("navGrid", "#pager", {}, myFormEditOpt, myFormEditOpt);
+}).jqGrid("navGrid", "#pager", {search: false}, myFormEditOpt, myFormEditOpt);
 ```
 The code will be smaller and easier to maintain, but there are at least two small problems:
 1. The variable `myFormEditOpt` with *form editing options of the grid* is not associated to the grid.
@@ -89,7 +89,7 @@ $("#grid").jqGrid({
     ondblClickRow: function (rowid) {
         $(this).jqGrid("editGridRow", rowid);
     }
-}).jqGrid("navGrid");
+}).jqGrid("navGrid", {search: false});
 ```
 The code will be shorter and more easy to use. The options specified in `formEditing` will be used in all direct and indirect calls of `editGridRow` in the grid. Additionally jqGrid allows to use `pager: true` to generate the pager div with unique id automatically and the method `navGrid` just uses all pagers defined in the grid to place the navigator bar. Such small changes makes the code a little shorter too.
 
@@ -111,6 +111,7 @@ $("#grid").jqGrid({
         closeAfterEdit: true
     },
     actionsNavOptions: { editformbutton: true },
+    navOptions: { search: false },
     ondblClickRow: function (rowid) {
         $(this).jqGrid("editGridRow", rowid);
     }
