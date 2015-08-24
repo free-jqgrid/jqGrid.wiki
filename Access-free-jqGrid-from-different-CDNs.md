@@ -16,9 +16,9 @@ To access free jqGrid 4.9.2 (or the old versions 4.9.1, 4.9 and 4.8) from [cdnjs
 free jqGrid 4.9.2 (or the old versions 4.9.1, 4.9 and 4.8) is available from [jsDelivr CDN](http://www.jsdelivr.com/#!free-jqgrid). 
 
 ```html
-<link rel="stylesheet" href="//cdn.jsdelivr.net/free-jqgrid/4.9.1/css/ui.jqgrid.css">
-<script src="//cdn.jsdelivr.net/free-jqgrid/4.9.1/js/i18n/grid.locale-de.js"></script>
-<script src="//cdn.jsdelivr.net/free-jqgrid/4.9.1/js/jquery.jqgrid.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/free-jqgrid/4.9.2/css/ui.jqgrid.css">
+<script src="//cdn.jsdelivr.net/free-jqgrid/4.9.2/js/i18n/grid.locale-de.js"></script>
+<script src="//cdn.jsdelivr.net/free-jqgrid/4.9.2/js/jquery.jqgrid.min.js"></script>
 ```
 
 jsDelivr CDN provides some advanced features like the usage of [version aliasing](https://github.com/jsdelivr/jsdelivr#version-aliasing):
