@@ -13,12 +13,12 @@ To access free jqGrid 4.11.0 (or the old versions 4.10.0, 4.9.2, 4.9.1, 4.9 and 
 
 #### Access from jsDelivr CDN
 
-free jqGrid 4.10.0 (or the old versions 4.9.2, 4.9.1, 4.9 and 4.8) is available from [jsDelivr CDN](http://www.jsdelivr.com/#!free-jqgrid). 
+free jqGrid 4.11.1 (or the old versions 4.11.0, 4.10.0, 4.9.2, 4.9.1, 4.9 and 4.8) is available from [jsDelivr CDN](http://www.jsdelivr.com/#!free-jqgrid). 
 
 ```html
-<link rel="stylesheet" href="//cdn.jsdelivr.net/free-jqgrid/4.10.0/css/ui.jqgrid.css">
-<script src="//cdn.jsdelivr.net/free-jqgrid/4.10.0/js/i18n/grid.locale-de.js"></script>
-<script src="//cdn.jsdelivr.net/free-jqgrid/4.10.0/js/jquery.jqgrid.min.js"></script>
+<link rel="stylesheet" href="//cdn.jsdelivr.net/free-jqgrid/4.11.1/css/ui.jqgrid.css">
+<script src="//cdn.jsdelivr.net/free-jqgrid/4.11.1/js/i18n/grid.locale-de.js"></script>
+<script src="//cdn.jsdelivr.net/free-jqgrid/4.11.1/js/jquery.jqgrid.min.js"></script>
 ```
 
 jsDelivr CDN provides some advanced features like the usage of [version aliasing](https://github.com/jsdelivr/jsdelivr#version-aliasing):
