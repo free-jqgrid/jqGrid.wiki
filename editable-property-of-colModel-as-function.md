@@ -23,3 +23,8 @@ The callback function `editable` can returns more possible values as `true` and 
 * `"hidden"` - it includes hidden row with the information about the column in the Add/Edit form. The information will be sent to the server on submit of the form, but the information will be hidden and the user will be unable to edit it.
 * `"disabled"` - the row with the data about the column dill be displayed disabled and readonly. Using the value one can for example show `id` information in Edit form, but not allow to edit the data and to display standard editable field in Add form.
 * `"readonly"` - special value which set `readonly` property to `true`. One can use the value with an input text field.
+
+Edit:
+
+this article describes like "readonly" value cannot used in inline edit. Actually "readonly" can used in inline edit also: it works ass excpeted in all edit modes my making column read only.
+There is no need to check edit mode to make column read only.
