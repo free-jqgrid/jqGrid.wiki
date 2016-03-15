@@ -40,20 +40,47 @@ or
 Subresource Integrity (SRI) is [W3C specification](https://www.w3.org/TR/SRI/) that allows to ensure that resources hosted on third-party servers have not been modified server-side by an attacker to include malicious content. The usage of SRI is recommended as a best-practice, whenever libraries are loaded from a third-party source. One can read more about SRI for example [here](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) and [here](https://frederik-braun.com/using-subresource-integrity.html). Below are the URLs to `ui.jqgrid.min.css`, `ui.jqgrid.css`, `jquery.jqgrid.min.js` and `jquery.jqgrid.src.js` with `sha384` integrity attribute:
 
 ```html
-<script src="https://cdn.jsdelivr.net/free-jqgrid/4.13.0/js/jquery.jqgrid.src.js"
-        integrity="sha384-e8yHpV3A/IEOKggsthGGaG1pfiUUwkUZ7uA3Xe7cD3WM80ynK4owoHQDjPr/8t2G"
-        crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/free-jqgrid/4.13.0/js/jquery.jqgrid.min.js"
-        integrity="sha384-6F9lXbmTKy40zuNQ4FoY2RRthUdqGgH2DULjJ8VPwMtUM3Fjc0l/58TNelRegzr4"
-        crossorigin="anonymous"></script>
 <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/free-jqgrid/4.13.0/css/ui.jqgrid.min.css"
-      integrity="sha384-cL65p0q0mFp1yAECOkpr+3fczD/x/QMOpyfCNdAl0OH3hnEp+cy+YBbEyHKIUzn6"
-      crossorigin="anonymous">
+    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/css/ui.jqgrid.min.css"
+    integrity="sha384-SPGdV7enirv7hxWoezeOVbqNAQjKi1BTVYvBvLce4tHEYSqAV2OZajXm53nFzjGi"
+    crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/js/jquery.jqgrid.min.js"
+    integrity="sha384-C5puXVJwhI7YMPqPR1FQnAP4EbnK5fNQyr8BHq2FhlMihe57vtXDLoe5EWlyRbpP"
+    crossorigin="anonymous"></script>
+```
+Non-minimizes files:
+```html
 <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/free-jqgrid/4.13.0/css/ui.jqgrid.css"
-      integrity="sha384-O2JxieVLl2TAR+mHKa2jNWqrxCwwqdP4R4PnkNeLlIjreylpIzqWSQ+yesa7INti"
-      crossorigin="anonymous">
+    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/css/ui.jqgrid.css"
+    integrity="sha384-fLmODFQoUEOQAAmoIL7KOK7sB+espSeJp6Gw6f9iWS75se457U0XGbdbK9f3/1nn"
+    crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/js/jquery.jqgrid.src.js"
+    integrity="sha384-UShpiFpsdxrgeQVyPRgv9eq9qwaaG3Fzm3Ao4DsGSF7fWWwpp+MAfEmWT45th2Vp"
+    crossorigin="anonymous"></script>
+```
+Some other files from plugins folder:
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/plugins/grid.odata.min.js"
+    integrity="sha384-uzeQqScniI8+cEtH/1sTB+hGpGY3RanVX5zApETt3AwYtiExUpIRG3JAT961IXTA"
+    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/plugins/jquery.contextmenu.min.js"
+    integrity="sha384-M3b/Aptccj/UAeceUIss0Q7mlUa3yqfMGqDw9WGJ0ZtvMJMa4hSK3VIJiUxURbGV"
+    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/plugins/jquery.contextmenu-ui.min.js"
+    integrity="sha384-UxmU+IYkgApBMJ00OSwzX/wRBWETFdW0bKjkBejqLhvMd/XDhyX0tG7ZumEs4OvW"
+    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/plugins/jquery.createcontexmenufromnavigatorbuttons.min.js"
+    integrity="sha384-RTYXAprPhbGDQ2GMvZgpbeXj3GIJOMNGqqCL9Jici4ikvRSMZdTdXSra7r/yYhgK"
+    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/plugins/jquery.jqgrid.showhidecolumnmenu.min.js"
+    integrity="sha384-qJS7ragI+XLf0hr8leDQrH0dVRrQeK1zrR9mZFO6vPwyedvlYcjKTRcSQ1Drp+rZ"
+    crossorigin="anonymous"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/plugins/ui.multiselect.min.css"
+    integrity="sha384-ZiGiMTFP/JPxu5YXtclEjVDGZHbKOP2RBpOke65fQkSTg9yVHjpIBz3heEG6/7ja"
+    crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.1/plugins/ui.multiselect.min.js"
+    integrity="sha384-NrAnGBGjwjZspUViA2F5wJAZyC03l65Oaz39yB5Y3YDclQeASNM5luBMgPfDJRKE"
+    crossorigin="anonymous"></script>
 ```
 You can use https://www.srihash.org/ to calculate `sha384` values and the corresponding `<link>` or `<script>` for any other free jqGrid file.
 
