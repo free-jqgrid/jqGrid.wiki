@@ -8,7 +8,7 @@ One can use `data` option of jqGrid with `datatype: "local"` to create the grid 
 
 #### The main idea of the implementation
 
-Free jqGrid allows to defines new `convertOnSave` and `saveLocally` callbacks in `colModel`. After end of editing the callback `convertOnSave` can be used to make the string, which is result of editing of the corresponding cell, to any other value. The callback `saveLocally` can help to persist the results of editing in the modified or in new item of data.
+Free jqGrid allows to defines new `convertOnSave` and `saveLocally` callbacks in `colModel`. After end of editing, the callback `convertOnSave` can be used to make the string, which is result of editing of the corresponding cell, to any other value. The callback `saveLocally` can help to persist the results of editing in the modified or in new item of data.
 
 If one implements `saveLocally` callbacks in `colModel`, then one can in general do the conversion of data inside of it too and no `convertOnSave` is required. The introduction of `convertOnSave` on the other side allows to make the conversion only as a small addon to the actions of formatter and to hold the logic to persist the data inside of `saveLocally` callbacks. Free jqGrid provides for example some standard templates. For example the templates `"booleanCheckbox"` and `"booleanCheckboxFa"` can be used to display and to edit `Boolean` local data. The input values `true` and `false` will be displayed as checkboxes in the grid, there will be edited using `<input type="checkbox">` and the results of editing will be saved as `true` or `false`. In the way one will stay inside of `Boolean` JavaScript type of data.
 
