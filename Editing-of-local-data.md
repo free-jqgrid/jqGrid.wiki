@@ -1,6 +1,6 @@
 ### Introduction. The state of the problem in jqGrid 4.7 and earlier version
 
-One can use `data` option of jqGrid with `datatype: "local"` to create the grid based on array of local items. One can use any from tree editing mode (inline editing, form editing or cell editing) to edit the local data. On the there side exists some problems:
+One can use `data` option of jqGrid with `datatype: "local"` to create the grid based on array of local items. One can use any from three editing mode (inline editing, form editing or cell editing) to edit the local data. On the there side exists some problems:
 * the types of properties of local items of `data` can be changes to strings after the editing
 * one have no control on saving the data. The data will be always saved under the property with the name corresponds to the value of `name` property of the corresponding `colModel` column. There are no possibility to support nested structures in local `data`.
 
