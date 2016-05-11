@@ -4,11 +4,11 @@ Content delivery network (CDNs) can improve the loading time of JavaScript files
 
 #### Access from cdnjs
 
-To access free jqGrid 4.13.2 (or the old versions 4.13.1, 4.13.0, 4.12.1, 4.12.0, 4.11.1, 4.11.0, 4.10.0, 4.9.2, 4.9.1, 4.9 and 4.8) from [cdnjs](https://cdnjs.com/libraries/free-jqgrid) one can use the following URLs
+To access free jqGrid 4.13.3 (or the old versions 4.13.2, 4.13.1, 4.13.0, 4.12.1, 4.12.0, 4.11.1, 4.11.0, 4.10.0, 4.9.2, 4.9.1, 4.9 and 4.8) from [cdnjs](https://cdnjs.com/libraries/free-jqgrid) one can use the following URLs
 ```html
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/css/ui.jqgrid.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/js/i18n/grid.locale-de.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/js/jquery.jqgrid.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/css/ui.jqgrid.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/js/i18n/grid.locale-de.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/js/jquery.jqgrid.min.js"></script>
 ```
 
 #### Access from jsDelivr CDN
@@ -42,44 +42,44 @@ Subresource Integrity (SRI) is [W3C specification](https://www.w3.org/TR/SRI/) t
 
 ```html
 <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/css/ui.jqgrid.min.css"
-    integrity="sha384-AGmhcsaGPBRp0NWx19HwXWZC5yaBDY19aQFWXianjJzXd8Qc4gtAXW6f0vjgv4fv"
+    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/css/ui.jqgrid.min.css"
+    integrity="sha384-8Y8UQ6XfikznJ3I3eXTIxJbxpkbRHHJKC0EJGMIezxHOdAKOLzt23nqIjXGOH9th"
     crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/js/jquery.jqgrid.min.js"
-    integrity="sha384-1YA6Gx1nut5fEBXz7CZZMO/EjeXspjTFtYF0V6n0pOwULFKrB9VLsZoNB6NkrnK2"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/js/jquery.jqgrid.min.js"
+    integrity="sha384-m7mgGT+H521oDvG1Xjr5twSO4kV48+r7Wj9I1YIl2QKvkKNVxh19XYiD8hKRnHXk"
     crossorigin="anonymous"></script>
 ```
 Non-minimizes files:
 ```html
 <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/css/ui.jqgrid.css"
-    integrity="sha384-BFqAERdaCee1fbnB/3Hz479Ve8qsBglHku/P+bDCnMz8SoYaEAH1KQ3TRNeSN2Nk"
+    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/css/ui.jqgrid.css"
+    integrity="sha384-5Af555uBiUzsHeCRXG2ey17XF+S5aOYykchs2YX5k7T0vDoAGNJ/HyMOegDXZcOR"
     crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/js/jquery.jqgrid.src.js"
-    integrity="sha384-HKPIoOcPwdD8B5aqoQzn0LunJQtFJJQmkM/CjabLT+GXikIYluQltHP3n+tu33zg"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/js/jquery.jqgrid.src.js"
+    integrity="sha384-6KAm/XHo/oTBUhMTcT3YQ9i5R4BkDWQAjOszA938Jci++OZ+9G8ZmfSwnCUl3b9b"
     crossorigin="anonymous"></script>
 ```
 Some other files from plugins folder:
 ```html
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/plugins/grid.odata.min.js"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/plugins/grid.odata.min.js"
     integrity="sha384-TUOzoMFfD10ClHgjJhoiBJ6Eluw87WiiJzGcF3S7OPlpiVS72fR+95JAN3M+Ii46"
     crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/plugins/jquery.contextmenu.min.js"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/plugins/jquery.contextmenu.min.js"
     integrity="sha384-M3b/Aptccj/UAeceUIss0Q7mlUa3yqfMGqDw9WGJ0ZtvMJMa4hSK3VIJiUxURbGV"
     crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/plugins/jquery.contextmenu-ui.min.js"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/plugins/jquery.contextmenu-ui.min.js"
     integrity="sha384-UxmU+IYkgApBMJ00OSwzX/wRBWETFdW0bKjkBejqLhvMd/XDhyX0tG7ZumEs4OvW"
     crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/plugins/jquery.createcontexmenufromnavigatorbuttons.min.js"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/plugins/jquery.createcontexmenufromnavigatorbuttons.min.js"
     integrity="sha384-RTYXAprPhbGDQ2GMvZgpbeXj3GIJOMNGqqCL9Jici4ikvRSMZdTdXSra7r/yYhgK"
     crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/plugins/jquery.jqgrid.showhidecolumnmenu.min.js"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/plugins/jquery.jqgrid.showhidecolumnmenu.min.js"
     integrity="sha384-qJS7ragI+XLf0hr8leDQrH0dVRrQeK1zrR9mZFO6vPwyedvlYcjKTRcSQ1Drp+rZ"
     crossorigin="anonymous"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/plugins/ui.multiselect.min.css"
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/plugins/ui.multiselect.min.css"
     integrity="sha384-ZiGiMTFP/JPxu5YXtclEjVDGZHbKOP2RBpOke65fQkSTg9yVHjpIBz3heEG6/7ja"
     crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.2/plugins/ui.multiselect.min.js"
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.13.3/plugins/ui.multiselect.min.js"
     integrity="sha384-NrAnGBGjwjZspUViA2F5wJAZyC03l65Oaz39yB5Y3YDclQeASNM5luBMgPfDJRKE"
     crossorigin="anonymous"></script>
 ```
