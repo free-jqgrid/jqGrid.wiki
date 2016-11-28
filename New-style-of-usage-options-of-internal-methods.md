@@ -45,7 +45,7 @@ One sees duplicates in the code. By introducing variable for editing options one
 var myFormEditOpt = {
         savekey: [true, 13],
         closeOnEscape: true,
-        closeAfterEdit: true,
+        closeAfterAdd: true,
         closeAfterEdit: true
     };
 $("#grid").jqGrid({
@@ -83,7 +83,7 @@ $("#grid").jqGrid({
     formEditing: {
         savekey: [true, 13],
         closeOnEscape: true,
-        closeAfterEdit: true,
+        closeAfterAdd: true,
         closeAfterEdit: true
     },
     ondblClickRow: function (rowid) {
@@ -107,7 +107,7 @@ $("#grid").jqGrid({
     formEditing: {
         savekey: [true, 13],
         closeOnEscape: true,
-        closeAfterEdit: true,
+        closeAfterAdd: true,
         closeAfterEdit: true
     },
     actionsNavOptions: { editformbutton: true },
