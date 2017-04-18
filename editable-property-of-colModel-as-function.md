@@ -26,5 +26,5 @@ The callback function `editable` can returns more possible values as `true` and 
 
 Edit:
 
-this article describes like "readonly" value cannot used in inline edit. Actually "readonly" can used in inline edit also: it works ass excpeted in all edit modes my making column read only.
+this article describes like "readonly" value cannot be used in inline edit. Actually "readonly" can be used in inline edit also: it works as excpeted in all edit modes my making column read only.
 There is no need to check edit mode to make column read only.
