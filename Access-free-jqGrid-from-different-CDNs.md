@@ -4,20 +4,20 @@ Content delivery network (CDNs) can improve the loading time of JavaScript files
 
 #### Access from cdnjs
 
-To access free jqGrid 4.14.1 (or the old versions from 4.8 till 4.14.0) from [cdnjs](https://cdnjs.com/libraries/free-jqgrid) one can use the following URLs
+To access free jqGrid 4.15.0 (or the old versions from 4.8 till 4.14.1) from [cdnjs](https://cdnjs.com/libraries/free-jqgrid) one can use the following URLs
 ```html
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/css/ui.jqgrid.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/i18n/min/grid.locale-de.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/jquery.jqgrid.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/css/ui.jqgrid.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/i18n/min/grid.locale-de.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/jquery.jqgrid.min.js"></script>
 ```
 
 #### Access from jsDelivr CDN
 
-free jqGrid 4.14.1 (or the old versions from 4.8 till 4.14.0) is available from [jsDelivr CDN](http://www.jsdelivr.com/#!free-jqgrid). 
+free jqGrid 4.15.0 (or the old versions from 4.8 till 4.14.1) is available from [jsDelivr CDN](http://www.jsdelivr.com/#!free-jqgrid). 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/free-jqgrid@4.14.1/css/ui.jqgrid.min.css">
-<script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.14.1/js/i18n/min/grid.locale-de.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.14.1/js/jquery.jqgrid.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/free-jqgrid@4.15.0/css/ui.jqgrid.min.css">
+<script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.15.0/js/i18n/min/grid.locale-de.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/free-jqgrid@4.14.14.15.0/js/jquery.jqgrid.min.js"></script>
 ```
 jsDelivr CDN provides some advanced features like the usage of [version aliasing](https://github.com/jsdelivr/jsdelivr#version-aliasing):
 ```html
@@ -28,7 +28,7 @@ jsDelivr CDN provides some advanced features like the usage of [version aliasing
 ```
 or loading of multiple files at once:
 ```html
-<script src="https://cdn.jsdelivr.net/combine/npm/free-jqgrid@4.14.1/js/i18n/min/grid.locale-de.js,npm/free-jqgrid@4.14.1/js/jquery.jqgrid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/combine/npm/free-jqgrid@4.15.0/js/i18n/min/grid.locale-de.js,npm/free-jqgrid@4.15.0/js/jquery.jqgrid.min.js"></script>
 ```
 See [here](https://github.com/jsdelivr/jsdelivr#combine-multiple-files) additional information about combining multiple files.
 
@@ -38,21 +38,21 @@ Subresource Integrity (SRI) is [W3C specification](https://www.w3.org/TR/SRI/) t
 
 ```html
 <link rel="stylesheet" crossorigin="anonymous"
-    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/css/ui.jqgrid.min.css"
-    integrity="sha384-u8OuIQ+o+vnlopCNCvMt+yfUAvf6sxgapU4VEuCDbcBdOh88gBw5nPpyms9aXjD/">
+    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/css/ui.jqgrid.min.css"
+    integrity="sha384-FSdixYcR3EEuz8aEbzdSGQ5hU+Wszmd7Rdgh0tzzgou8457PdvEFYwNWG0Fre9hm">
 
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/jquery.jqgrid.min.js"
-    integrity="sha384-Q6UCU6hQAw61d5o0v2BylfHJ/Yes1S/RHOjV8mBf4nPBRm4T4XKw1xwpUy854lbd"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/jquery.jqgrid.min.js"
+    integrity="sha384-28IYhde3MgfwYZVainq2+0vjTewqUS0KyERqnDXsVVXfQ6JvJ7qv4EKcVnST0KuS"></script>
 ```
 Non-minimizes files:
 ```html
 <link rel="stylesheet" crossorigin="anonymous"
-    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/css/ui.jqgrid.css"
-    integrity="sha384-AfqsIClRhjt/VKfTrnwqgjLtTX3o8ZXHbvH8eyONx04shkFar/7xg6ybw0QBaTHn">
+    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/css/ui.jqgrid.css"
+    integrity="sha384-szYwWc2cTAjnd0+1C3/Tj1+Z2pYVWm6NLVcPUH+dLB3NXhBtVS4n5DG0piwluMQR">
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/jquery.jqgrid.src.js"
-    integrity="sha384-gZkPDjBk7YtrscU+j7zWfrN9qgr3NBQm5pyoXAtDujPHJPCMPCu+hoeJcwpYbIbq"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/jquery.jqgrid.src.js"
+    integrity="sha384-v/LpW/1qgMwwo8qHCNflqutTDCJBBMEKQHF2qW+yOgYmZsScy9luW5P5cJyfvfu3"></script>
 ```
 Some other files from plugins folder:
 ```html
