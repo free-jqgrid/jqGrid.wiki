@@ -57,26 +57,26 @@ Non-minimizes files:
 Some other files from plugins folder:
 ```html
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/plugins/min/grid.odata.js"
-    integrity="sha384-V66RZ6CNFWHFDBn0x+vEP/qu9nnUZlbyTl2x8nizbRx8v/hTIoHgOhCXWoVAABlE"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/plugins/min/grid.odata.js"
+    integrity="sha384-RGZlM2owTgXvX4vBQBNUOwvrrjnRAIDbcFMTSWth+h/m85DRODUOXoVIL5CvkOcV"></script>
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/plugins/min/jquery.contextmenu.js"
-    integrity="sha384-BZ7u8hBKezMB5+JSobvpwM906TTT1qMsuAnUUpmeWs4xenfSzp/AnBzoqbRlDPjD"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/plugins/min/jquery.contextmenu.js"
+    integrity="sha384-IjE0x0Nf3wuIlR9Dud95T89DTcPcuXtWsV6JZIA/gJ92f8qluaNpZ+FTMK7eN8lu"></script>
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/plugins/min/jquery.contextmenu-ui.js"
-    integrity="sha384-YWgn4fs4kTKeeT+4JIpYe18nihg8/rDxOXSdSuKQ0c2uhKS/DmAUv10Rw/OMcdvh"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/plugins/min/jquery.contextmenu-ui.js"
+    integrity="sha384-zfhF1OnVT9scUC90Y1n2ocG55zNI1Jv/3daTIDcEA0ckjJoYwtkcPk1d/DLgoJ+y"></script>
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/plugins/min/jquery.createcontexmenufromnavigatorbuttons.js"
-    integrity="sha384-H4jvFcwKTv7GScq9y6TiOFVxapS7GNxjRtzyTc9R4vKhRudn6q35GA/1+A6LN6Z+"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/plugins/min/jquery.createcontexmenufromnavigatorbuttons.js"
+    integrity="sha384-BnwNCi2XBy/1O+FV+YMZpFGAsw7ng6e65q72CCq4dASDtoBqvWgpvBDK1uKF985J"></script>
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/plugins/min/jquery.jqgrid.showhidecolumnmenu.js"
-    integrity="sha384-je+Wp6I4y+VN2h5anS4QcaeCkyhrJOrWxehkX4V0G28lqnUTZ10RKirjAOHdtr2S"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/plugins/min/jquery.jqgrid.showhidecolumnmenu.js"
+    integrity="sha384-HCPxMjuRmSGuDecoruNScyzzaZSsSggrKDdX+ZSLmh8pnUG1HJloxkuU8d029mVt"></script>
 <link rel="stylesheet" crossorigin="anonymous"
-    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/plugins/css/ui.multiselect.min.css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/plugins/css/ui.multiselect.min.css"
     integrity="sha384-L0SEf31uON9DP1ey3iXHu+7SdlOS/ZQ9dYhQzqPQw9Zb4+lvyXkgVItoHWsMNdbb">
 <script crossorigin="anonymous"
-    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.14.1/plugins/min/ui.multiselect.js"
-    integrity="sha384-w1edV5oIxglPz+1sqJ9TaQd+BkBK2KyhxDVKYloxhZMdO7+W+t2VyPv3ylKTToxi"></script>
+    src="https://cdnjs.cloudflare.com/ajax/libs/free-jqgrid/4.15.0/plugins/min/ui.multiselect.js"
+    integrity="sha384-hA/GooIghT7g7OlKT9XT16m6VIlFUkxYktZOya30GKfSJYJ+AYFnXuZFwEbuIHD2"></script>
 ```
 You can use https://www.srihash.org/ to calculate `sha384` values and the corresponding `<link>` or `<script>` for any other free jqGrid file.
 
