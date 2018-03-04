@@ -1,6 +1,6 @@
-To allow editing in jqGrid, you specify the `editable` property in `colModel` for the corresponding columns. Prior to jQGrid 4.8, the allowed values for `editable` were `true` or `false` (the default value). Sometimes, you need to allow editing dependent on other conditions. Free jqGrid 4.8 provides supports callback functions as the value of `editable` property.
+To allow editing in jqGrid, specify the `editable` property in `colModel` for the corresponding columns. Prior to jQGrid 4.8, the allowed values for `editable` were `true` or `false` (the default value). Sometimes, you need to allow editing dependent on other conditions. Free jqGrid 4.8 provides supports callback functions as the value of `editable` property.
 
-For example, you might want to allow changes in an order till the order is processed and the goods are sent. Imagine a grid with columns `sent` (boolean) and `ship_via` (string delivery method). With **local** data, the definition of the `editable` property in free jqGrid 4.8 could be:
+For example, to allow changes in an order till the order is processed and the goods are sent, imagine a grid with columns `sent` (boolean) and `ship_via` (string delivery method). With **local** data, the definition of the `editable` property in free jqGrid 4.8 could be:
 ````JavaScript
     {
         name: "ship_via",
