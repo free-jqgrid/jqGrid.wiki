@@ -2,7 +2,7 @@
 
 By default, jqGrid uses `jqModal.js` and `jqDnR.js` plugins to create modal dialogs used in different parts of the code, mostly for form editing, in navigator bar and in searching dialog. jqGrid has the methods `$.jgrid.createModal`, `$.jgrid.viewModal`, `$.jgrid.hideModal`, `$.jgrid.closeModal`, `$.jgrid.showModal` and `$.jgrid.info_dialog` which are based on the methods from `jqModal.js` and `jqDnR.js`. The methods used in other parts of jqGrid to display modal dialogs.
 
-A common problem with the dialog methods was on closing. By default jqGrid hid all dialogs instead of destroying them. As a result, the Add/Edit dialog stayed in memory. All event handlers (for onClick events) were still bound. The DOM element of the grid were still in use by the event handlers. The ids with the name of the columns were used as ids of the Add/Edit form and remained in existence on closing the form. All the above behavior can create small and, occasionally, large problems.
+A common problem with the dialog methods was on closing. By default, jqGrid hid all dialogs instead of destroying them. As a result, the Add/Edit dialog stayed in memory. All event handlers (for onClick events) were still bound. The DOM element of the grid were still in use by the event handlers. The ids with the name of the columns were used as ids of the Add/Edit form and remained in existence on closing the form. All the above behavior can create small and, occasionally, large problems.
 
 ### Changes in free jqGrid 4.8
 
